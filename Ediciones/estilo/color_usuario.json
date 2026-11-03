@@ -1,0 +1,587 @@
+{
+  "nota": "The user's colour grade (made by hand on \"Reel Persona - Dia 10 de 10\", 2026-10-13: \"quiero que se lo hagas de ahora en\nadelante a todos los videos... no tiene que ser exactamente el mismo, a nivel del color de cada video\"), adapted to\neach video's footage.",
+  "proyecto": "Reel Persona - Dia 10 de 10",
+  "materiales": [
+    [
+      "effects",
+      {
+        "effect_id": "7501974767453474064",
+        "resource_id": "7501974767453474064",
+        "third_resource_id": "",
+        "name": "",
+        "report_name": "",
+        "type": "brightness",
+        "sub_type": "none",
+        "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395",
+        "value": 0.06325878594249246,
+        "visible": true,
+        "item_effect_type": 0,
+        "category_id": "",
+        "category_name": "",
+        "category_key": "",
+        "sub_category_id": "",
+        "sub_category_name": "",
+        "platform": "all",
+        "apply_target_type": 0,
+        "source_platform": 1,
+        "version": "v2",
+        "adjust_params": [],
+        "time_range": null,
+        "formula_id": "",
+        "enable_skin_tone_correction": false,
+        "algorithm_artifact_path": "",
+        "intensity_key": "",
+        "face_adjust_params": [],
+        "exclusion_group": [],
+        "panel_id": "",
+        "bloom_params": null,
+        "request_id": "",
+        "color_match_info": {
+          "target_feature_path": "",
+          "source_feature_path": "",
+          "target_image_path": ""
+        },
+        "multi_language_current": "",
+        "lumi_hub_path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395/lumi_hub_path",
+        "covering_relation_change": 0,
+        "beauty_face_auto_preset_id": "",
+        "beauty_body_auto_preset_id": "",
+        "beauty_face_auto_retouch_info": {
+          "face_id": [],
+          "beauty_face_auto_retouch_id": ""
+        },
+        "smart_color_mode": 0,
+        "is_from_intelligent_quality": false
+      }
+    ],
+    [
+      "effects",
+      {
+        "effect_id": "7501974767453474064",
+        "resource_id": "7501974767453474064",
+        "third_resource_id": "",
+        "name": "",
+        "report_name": "",
+        "type": "contrast",
+        "sub_type": "none",
+        "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395",
+        "value": 0.0683706070287542,
+        "visible": true,
+        "item_effect_type": 0,
+        "category_id": "",
+        "category_name": "",
+        "category_key": "",
+        "sub_category_id": "",
+        "sub_category_name": "",
+        "platform": "all",
+        "apply_target_type": 0,
+        "source_platform": 1,
+        "version": "v3",
+        "adjust_params": [],
+        "time_range": null,
+        "formula_id": "",
+        "enable_skin_tone_correction": false,
+        "algorithm_artifact_path": "",
+        "intensity_key": "",
+        "face_adjust_params": [],
+        "exclusion_group": [],
+        "panel_id": "",
+        "bloom_params": null,
+        "request_id": "",
+        "color_match_info": {
+          "target_feature_path": "",
+          "source_feature_path": "",
+          "target_image_path": ""
+        },
+        "multi_language_current": "",
+        "lumi_hub_path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395/lumi_hub_path",
+        "covering_relation_change": 0,
+        "beauty_face_auto_preset_id": "",
+        "beauty_body_auto_preset_id": "",
+        "beauty_face_auto_retouch_info": {
+          "face_id": [],
+          "beauty_face_auto_retouch_id": ""
+        },
+        "smart_color_mode": 0,
+        "is_from_intelligent_quality": false
+      }
+    ],
+    [
+      "effects",
+      {
+        "effect_id": "7501974767453474064",
+        "resource_id": "7501974767453474064",
+        "third_resource_id": "",
+        "name": "",
+        "report_name": "",
+        "type": "saturation",
+        "sub_type": "none",
+        "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395",
+        "value": -0.07532467532467468,
+        "visible": true,
+        "item_effect_type": 0,
+        "category_id": "",
+        "category_name": "",
+        "category_key": "",
+        "sub_category_id": "",
+        "sub_category_name": "",
+        "platform": "all",
+        "apply_target_type": 0,
+        "source_platform": 1,
+        "version": "v1",
+        "adjust_params": [],
+        "time_range": null,
+        "formula_id": "",
+        "enable_skin_tone_correction": false,
+        "algorithm_artifact_path": "",
+        "intensity_key": "",
+        "face_adjust_params": [],
+        "exclusion_group": [],
+        "panel_id": "",
+        "bloom_params": null,
+        "request_id": "",
+        "color_match_info": {
+          "target_feature_path": "",
+          "source_feature_path": "",
+          "target_image_path": ""
+        },
+        "multi_language_current": "",
+        "lumi_hub_path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395/lumi_hub_path",
+        "covering_relation_change": 0,
+        "beauty_face_auto_preset_id": "",
+        "beauty_body_auto_preset_id": "",
+        "beauty_face_auto_retouch_info": {
+          "face_id": [],
+          "beauty_face_auto_retouch_id": ""
+        },
+        "smart_color_mode": 0,
+        "is_from_intelligent_quality": false
+      }
+    ],
+    [
+      "effects",
+      {
+        "effect_id": "7501974767453474064",
+        "resource_id": "7501974767453474064",
+        "third_resource_id": "",
+        "name": "",
+        "report_name": "",
+        "type": "sharpen",
+        "sub_type": "none",
+        "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395",
+        "value": 0.10389610389610388,
+        "visible": true,
+        "item_effect_type": 0,
+        "category_id": "",
+        "category_name": "",
+        "category_key": "",
+        "sub_category_id": "",
+        "sub_category_name": "",
+        "platform": "all",
+        "apply_target_type": 0,
+        "source_platform": 1,
+        "version": "v1",
+        "adjust_params": [],
+        "time_range": null,
+        "formula_id": "",
+        "enable_skin_tone_correction": false,
+        "algorithm_artifact_path": "",
+        "intensity_key": "",
+        "face_adjust_params": [],
+        "exclusion_group": [],
+        "panel_id": "",
+        "bloom_params": null,
+        "request_id": "",
+        "color_match_info": {
+          "target_feature_path": "",
+          "source_feature_path": "",
+          "target_image_path": ""
+        },
+        "multi_language_current": "",
+        "lumi_hub_path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395/lumi_hub_path",
+        "covering_relation_change": 0,
+        "beauty_face_auto_preset_id": "",
+        "beauty_body_auto_preset_id": "",
+        "beauty_face_auto_retouch_info": {
+          "face_id": [],
+          "beauty_face_auto_retouch_id": ""
+        },
+        "smart_color_mode": 0,
+        "is_from_intelligent_quality": false
+      }
+    ],
+    [
+      "effects",
+      {
+        "effect_id": "7501974767453474064",
+        "resource_id": "7501974767453474064",
+        "third_resource_id": "",
+        "name": "",
+        "report_name": "",
+        "type": "highlight",
+        "sub_type": "none",
+        "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395",
+        "value": -0.11565495207667664,
+        "visible": true,
+        "item_effect_type": 0,
+        "category_id": "",
+        "category_name": "",
+        "category_key": "",
+        "sub_category_id": "",
+        "sub_category_name": "",
+        "platform": "all",
+        "apply_target_type": 0,
+        "source_platform": 1,
+        "version": "v3",
+        "adjust_params": [],
+        "time_range": null,
+        "formula_id": "",
+        "enable_skin_tone_correction": false,
+        "algorithm_artifact_path": "",
+        "intensity_key": "",
+        "face_adjust_params": [],
+        "exclusion_group": [],
+        "panel_id": "",
+        "bloom_params": null,
+        "request_id": "",
+        "color_match_info": {
+          "target_feature_path": "",
+          "source_feature_path": "",
+          "target_image_path": ""
+        },
+        "multi_language_current": "",
+        "lumi_hub_path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395/lumi_hub_path",
+        "covering_relation_change": 0,
+        "beauty_face_auto_preset_id": "",
+        "beauty_body_auto_preset_id": "",
+        "beauty_face_auto_retouch_info": {
+          "face_id": [],
+          "beauty_face_auto_retouch_id": ""
+        },
+        "smart_color_mode": 0,
+        "is_from_intelligent_quality": false
+      }
+    ],
+    [
+      "effects",
+      {
+        "effect_id": "7501974767453474064",
+        "resource_id": "7501974767453474064",
+        "third_resource_id": "",
+        "name": "",
+        "report_name": "",
+        "type": "shadow",
+        "sub_type": "none",
+        "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395",
+        "value": 0.09904153354632594,
+        "visible": true,
+        "item_effect_type": 0,
+        "category_id": "",
+        "category_name": "",
+        "category_key": "",
+        "sub_category_id": "",
+        "sub_category_name": "",
+        "platform": "all",
+        "apply_target_type": 0,
+        "source_platform": 1,
+        "version": "v3",
+        "adjust_params": [],
+        "time_range": null,
+        "formula_id": "",
+        "enable_skin_tone_correction": false,
+        "algorithm_artifact_path": "",
+        "intensity_key": "",
+        "face_adjust_params": [],
+        "exclusion_group": [],
+        "panel_id": "",
+        "bloom_params": null,
+        "request_id": "",
+        "color_match_info": {
+          "target_feature_path": "",
+          "source_feature_path": "",
+          "target_image_path": ""
+        },
+        "multi_language_current": "",
+        "lumi_hub_path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395/lumi_hub_path",
+        "covering_relation_change": 0,
+        "beauty_face_auto_preset_id": "",
+        "beauty_body_auto_preset_id": "",
+        "beauty_face_auto_retouch_info": {
+          "face_id": [],
+          "beauty_face_auto_retouch_id": ""
+        },
+        "smart_color_mode": 0,
+        "is_from_intelligent_quality": false
+      }
+    ],
+    [
+      "effects",
+      {
+        "effect_id": "7501974767453474064",
+        "resource_id": "7501974767453474064",
+        "third_resource_id": "",
+        "name": "",
+        "report_name": "",
+        "type": "white",
+        "sub_type": "none",
+        "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395",
+        "value": 0.0,
+        "visible": true,
+        "item_effect_type": 0,
+        "category_id": "",
+        "category_name": "",
+        "category_key": "",
+        "sub_category_id": "",
+        "sub_category_name": "",
+        "platform": "all",
+        "apply_target_type": 0,
+        "source_platform": 1,
+        "version": "",
+        "adjust_params": [],
+        "time_range": null,
+        "formula_id": "",
+        "enable_skin_tone_correction": false,
+        "algorithm_artifact_path": "",
+        "intensity_key": "",
+        "face_adjust_params": [],
+        "exclusion_group": [],
+        "panel_id": "",
+        "bloom_params": null,
+        "request_id": "",
+        "color_match_info": {
+          "target_feature_path": "",
+          "source_feature_path": "",
+          "target_image_path": ""
+        },
+        "multi_language_current": "",
+        "lumi_hub_path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395/lumi_hub_path",
+        "covering_relation_change": 0,
+        "beauty_face_auto_preset_id": "",
+        "beauty_body_auto_preset_id": "",
+        "beauty_face_auto_retouch_info": {
+          "face_id": [],
+          "beauty_face_auto_retouch_id": ""
+        },
+        "smart_color_mode": 0,
+        "is_from_intelligent_quality": false
+      }
+    ],
+    [
+      "effects",
+      {
+        "effect_id": "7501974767453474064",
+        "resource_id": "7501974767453474064",
+        "third_resource_id": "",
+        "name": "",
+        "report_name": "",
+        "type": "black",
+        "sub_type": "none",
+        "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395",
+        "value": 0.0,
+        "visible": true,
+        "item_effect_type": 0,
+        "category_id": "",
+        "category_name": "",
+        "category_key": "",
+        "sub_category_id": "",
+        "sub_category_name": "",
+        "platform": "all",
+        "apply_target_type": 0,
+        "source_platform": 1,
+        "version": "",
+        "adjust_params": [],
+        "time_range": null,
+        "formula_id": "",
+        "enable_skin_tone_correction": false,
+        "algorithm_artifact_path": "",
+        "intensity_key": "",
+        "face_adjust_params": [],
+        "exclusion_group": [],
+        "panel_id": "",
+        "bloom_params": null,
+        "request_id": "",
+        "color_match_info": {
+          "target_feature_path": "",
+          "source_feature_path": "",
+          "target_image_path": ""
+        },
+        "multi_language_current": "",
+        "lumi_hub_path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395/lumi_hub_path",
+        "covering_relation_change": 0,
+        "beauty_face_auto_preset_id": "",
+        "beauty_body_auto_preset_id": "",
+        "beauty_face_auto_retouch_info": {
+          "face_id": [],
+          "beauty_face_auto_retouch_id": ""
+        },
+        "smart_color_mode": 0,
+        "is_from_intelligent_quality": false
+      }
+    ],
+    [
+      "effects",
+      {
+        "effect_id": "7501974767453474064",
+        "resource_id": "7501974767453474064",
+        "third_resource_id": "",
+        "name": "",
+        "report_name": "",
+        "type": "clear",
+        "sub_type": "none",
+        "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395",
+        "value": 0.1922077922077926,
+        "visible": true,
+        "item_effect_type": 0,
+        "category_id": "",
+        "category_name": "",
+        "category_key": "",
+        "sub_category_id": "",
+        "sub_category_name": "",
+        "platform": "all",
+        "apply_target_type": 0,
+        "source_platform": 1,
+        "version": "",
+        "adjust_params": [],
+        "time_range": null,
+        "formula_id": "",
+        "enable_skin_tone_correction": false,
+        "algorithm_artifact_path": "",
+        "intensity_key": "",
+        "face_adjust_params": [],
+        "exclusion_group": [],
+        "panel_id": "",
+        "bloom_params": null,
+        "request_id": "",
+        "color_match_info": {
+          "target_feature_path": "",
+          "source_feature_path": "",
+          "target_image_path": ""
+        },
+        "multi_language_current": "",
+        "lumi_hub_path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395/lumi_hub_path",
+        "covering_relation_change": 0,
+        "beauty_face_auto_preset_id": "",
+        "beauty_body_auto_preset_id": "",
+        "beauty_face_auto_retouch_info": {
+          "face_id": [],
+          "beauty_face_auto_retouch_id": ""
+        },
+        "smart_color_mode": 0,
+        "is_from_intelligent_quality": false
+      }
+    ],
+    [
+      "hsl",
+      {
+        "constant_material_id": "5E280F63-2956-46fc-960A-53651FDF9DA6",
+        "hsl_color_type": 1,
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "interacting": true,
+        "version": "1",
+        "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395",
+        "type": "hsl",
+        "lumi_hub_path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395/lumi_hub_path",
+        "custom_color": "#FFE64444",
+        "resource_id": "",
+        "source_platform": 0
+      }
+    ],
+    [
+      "color_curves",
+      {
+        "type": "color_curves",
+        "panel": "adjust_collection",
+        "resource_id": "7501974767453474064",
+        "source_platform": 1,
+        "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395",
+        "luma": [
+          {
+            "sync_direction_control": true,
+            "anchor": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "left_control": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "right_control": {
+              "x": 0.06114271821055186,
+              "y": 0.0633477633477632
+            }
+          },
+          {
+            "sync_direction_control": true,
+            "anchor": {
+              "x": 0.2647702407002188,
+              "y": 0.2551948051948051
+            },
+            "left_control": {
+              "x": 0.1323851203501094,
+              "y": 0.1358038811233132
+            },
+            "right_control": {
+              "x": 0.4072550449793339,
+              "y": 0.3836940836940836
+            }
+          },
+          {
+            "sync_direction_control": true,
+            "anchor": {
+              "x": 0.7671772428884029,
+              "y": 0.7123376623376623
+            },
+            "left_control": {
+              "x": 0.6310819353270123,
+              "y": 0.5773448773448773
+            },
+            "right_control": {
+              "x": 0.8835886214442015,
+              "y": 0.827805979928318
+            }
+          },
+          {
+            "sync_direction_control": true,
+            "anchor": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "left_control": {
+              "x": 0.9516362752248968,
+              "y": 0.9236652236652236
+            },
+            "right_control": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          }
+        ],
+        "red": [],
+        "green": [],
+        "blue": [],
+        "lumi_hub_path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7501974767453474064/20cd8db6531c21bf7e4053026d20e395/lumi_hub_path",
+        "link_status": false,
+        "select_channel": 0
+      }
+    ]
+  ],
+  "referencia": {
+    "stats": {
+      "luma": 0.4028,
+      "std": 0.2456,
+      "p5": 0.0575,
+      "p95": 0.8041,
+      "sat": 0.1732,
+      "calidez": 0.0775
+    },
+    "valores": {
+      "brightness": 0.06325878594249246,
+      "contrast": 0.0683706070287542,
+      "highlight": -0.11565495207667664,
+      "shadow": 0.09904153354632594,
+      "saturation": -0.07532467532467468
+    }
+  }
+}

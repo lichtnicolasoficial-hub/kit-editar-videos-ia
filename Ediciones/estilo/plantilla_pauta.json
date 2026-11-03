@@ -1,0 +1,96 @@
+{
+  "_como_usar": "Copiar a <workdir>\\config.json para cada anuncio y completar carpeta, camara_mic, wav_mic, keep, correcciones_texto, subs_juntas, nombres, logo, broll_tras_logo, musica y cierre.",
+  "formato": "anuncio 3:4: sin acercamientos, sin cortes exagerados",
+  "carpeta": "",
+  "camara_mic": "",
+  "camara_b": null,
+  "offset_b": 0.0,
+  "wav_mic": "",
+  "plano_cerrado": 1.0,
+  "zoom_fijo": true,
+  "pausa_max": 0.9,
+  "ritmo": {
+    "max_clip": 120.0,
+    "min_split": 60.0
+  },
+  "cola_final_s": 0.4,
+  "lienzo_de": "1011",
+  "escala_base": 1.38,
+  "color_de": null,
+  "estilo_subs": {
+    "escala": 1.207,
+    "y": -0.29,
+    "minusculas": true,
+    "entrada": {
+      "nombre": "Entrada deslizante",
+      "dur": 0.2
+    },
+    "sin_puntuacion": true,
+    "nombres": []
+  },
+  "musica": "",
+  "musica_modo": "inicio",
+  "musica_inicio_s": 0.0,
+  "musica_fade_s": 2.7,
+  "musica_lufs": [
+    -27.5,
+    -28.5,
+    -28.5
+  ],
+  "cierre": {
+    "imagen": "",
+    "dur": 5.0,
+    "de_proyecto": "1011",
+    "escala": 1.0625
+  },
+  "keep": [],
+  "correcciones_texto": {},
+  "subs_juntas": [
+    "más información",
+    "dale al botón",
+    "ver más"
+  ],
+  "logo": null,
+  "broll_tras_logo": [],
+  "broll": [],
+  "cta": null,
+  "sfx": [
+    [
+      "Cinematic Impact Sound Effect.mp3",
+      [
+        "__cierre__"
+      ],
+      "fuerte"
+    ]
+  ],
+  "sfx_enfasis": [],
+  "_logo_ejemplo": {
+    "de_proyecto": "1010 (2)",
+    "frase": [
+      "<palabra 1 de la marca>",
+      "<palabra 2>"
+    ],
+    "dur_min": 0.87,
+    "ajustes": {
+      "<logo>.png": {
+        "escala": 0.65,
+        "pos": [
+          0.0,
+          0.45
+        ]
+      }
+    }
+  },
+  "_broll_tras_logo_ejemplo": [
+    {
+      "clip": "<ruta del clip>",
+      "w": 2160,
+      "h": 3840,
+      "dur": 1.2,
+      "src": 0.0,
+      "rot": 0,
+      "escala": 1.0,
+      "nota": "toma de impacto"
+    }
+  ]
+}

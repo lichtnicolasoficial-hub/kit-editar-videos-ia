@@ -1,0 +1,51 @@
+{
+  "_como_usar": "Ejemplo del formato 05: copia este archivo como config.json de la carpeta de trabajo y llena carpeta, camara_mic, wav_mic, keep, correcciones_texto y musica.",
+  "formato": "05",
+  "carpeta": "",
+  "camara_mic": "",
+  "camara_b": null,
+  "offset_b": 0.0,
+  "wav_mic": "",
+  "plano_cerrado": 1.0,
+  "zoom_fijo": true,
+  "pausa_max": 0.9,
+  "ritmo": {
+    "max_clip": 120.0,
+    "min_split": 60.0
+  },
+  "cola_final_s": 0.4,
+  "lienzo_de": "1011",
+  "escala_base": 1.38,
+  "color_de": "1011",
+  "estilo_subs": {
+    "escala": 1.207,
+    "y": 0.063,
+    "minusculas": true,
+    "sin_puntuacion": true,
+    "nombres": []
+  },
+  "musica": "",
+  "musica_modo": "inicio",
+  "musica_inicio_s": 0.0,
+  "musica_fade_s": 2.7,
+  "musica_lufs": [
+    -25.0,
+    -26.0,
+    -26.0
+  ],
+  "cierre": {
+    "imagen": "",
+    "dur": 5.0,
+    "de_proyecto": "1011"
+  },
+  "keep": [],
+  "cta": null,
+  "sfx": [
+    [
+      "Cinematic Impact Sound Effect.mp3",
+      [],
+      "fuerte"
+    ]
+  ],
+  "sfx_enfasis": []
+}

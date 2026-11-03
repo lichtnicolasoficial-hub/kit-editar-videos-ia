@@ -1,0 +1,221 @@
+{
+  "sonidos_capcut": {
+    "CINEMATIC sound close to high-pitched tinnitus": {
+      "path": "C:\\Users\\USUARIO\\AppData\\Local\\CapCut\\User Data\\Cache\\music\\a94f8c6ff03efb9403fd486aff65a685.mp3",
+      "existe": true,
+      "dur": 4.03,
+      "categoria": "heycan_search_sound",
+      "proyecto_ejemplo": "0917 (2)",
+      "usos": 1
+    },
+    "Metallic Riser": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/music/ccb7123ee5653301372d30b7bee8ad37.mp3",
+      "existe": true,
+      "dur": 1.73,
+      "categoria": "Tendencias",
+      "proyecto_ejemplo": "0917 (2)",
+      "usos": 12
+    },
+    "[RISER] Goon-dong ...": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/music/421a1e655ce54a1a064db97339720a73.mp3",
+      "existe": true,
+      "dur": 11.77,
+      "categoria": "Favoritos",
+      "proyecto_ejemplo": "1004 (2)",
+      "usos": 13
+    },
+    "The world view of power that gradually increases _RISER": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/music/a90e8e89287f91aad30f1d36a8012a30.mp3",
+      "existe": true,
+      "dur": 10.03,
+      "categoria": "Favoritos",
+      "proyecto_ejemplo": "1004 (2)",
+      "usos": 5
+    },
+    "RISER_01": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/music/874eca3d6e3a582988e860409c0f332d.mp3",
+      "existe": true,
+      "dur": 4.1,
+      "categoria": "Favoritos",
+      "proyecto_ejemplo": "1004 (2)",
+      "usos": 6
+    },
+    "Remembering woosh": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/music/8e89cee3508f8d45c158c7d7e1b26bae.mp3",
+      "existe": true,
+      "dur": 3.17,
+      "categoria": "Favoritos",
+      "proyecto_ejemplo": "1005 (1)",
+      "usos": 1
+    }
+  },
+  "animaciones": {
+    "in:Tipo 1 (sticker)": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/6724920249654710791/c539514fc398e05a6cf4d7c196f78305",
+      "existe": true,
+      "dur": 0.97,
+      "proyecto_ejemplo": "0917 (2)",
+      "usos": 4
+    },
+    "in:Tipo de previsualización (sticker)": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7268589183583654401/1775531c318745d9497a8c28db541234",
+      "existe": true,
+      "dur": 0.5,
+      "proyecto_ejemplo": "0924 (1)",
+      "usos": 1
+    },
+    "in:Entrada deslizante (sticker)": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7642258689478429970/b64b8f50e26f99fcc1d8a14e69855e36",
+      "existe": true,
+      "dur": 0.53,
+      "proyecto_ejemplo": "0928",
+      "usos": 1
+    },
+    "in:Luz transitoria (video)": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7524305850039586101/02d5bad33ebdbab508dddf26485449b7",
+      "existe": true,
+      "dur": 2.0,
+      "proyecto_ejemplo": "1007 (1)",
+      "usos": 1
+    },
+    "in:Retroiluminación (video)": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7503766562969521469/58c44bda9ca9884fdb29327310e1d67e",
+      "existe": true,
+      "dur": 2.0,
+      "proyecto_ejemplo": "1007 (1)",
+      "usos": 1
+    },
+    "in:Enfoque brillante (sticker)": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7662679444250840340/f5aa54320e7b35e77c211f32e0321ac1",
+      "existe": true,
+      "dur": 0.5,
+      "proyecto_ejemplo": "1007 (1)",
+      "usos": 1
+    },
+    "out:Desaparición progresiva (sticker)": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/6724919382104871427/6ecc8fa1d956c3e14c84cdc0679982a9",
+      "existe": true,
+      "dur": 0.5,
+      "proyecto_ejemplo": "1007 (1)",
+      "usos": 1
+    },
+    "out:Caída deslizante (sticker)": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7511931646191340817/1c4c14e9aba590051adeefb4cabd215a",
+      "existe": true,
+      "dur": 0.3,
+      "proyecto_ejemplo": "1007 (1)",
+      "usos": 3
+    },
+    "in:Relleno de luz (sticker)": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7686094199699098898/368cabf5ec48bd36c8758cd95b9ce864",
+      "existe": true,
+      "dur": 0.5,
+      "proyecto_ejemplo": "1008 (4)",
+      "usos": 7
+    },
+    "in:Desvanecimiento granulado de entrada (video)": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7624047092427721991/6aa7c63290e96fa87a7bca438de5ec32",
+      "existe": true,
+      "dur": 1.37,
+      "proyecto_ejemplo": "1010 (2)",
+      "usos": 6
+    },
+    "in:Clic para abrir (video)": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7437061999751598609/d96f9c34b6cb885e6e15bb7ddeceac96",
+      "existe": true,
+      "dur": 0.79,
+      "proyecto_ejemplo": "1011 (2)",
+      "usos": 1
+    },
+    "in:Alejamiento (video)": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/6798332584276267527/0c736f993d36a7b1ef00cc73d2ba656f",
+      "existe": true,
+      "dur": 0.5,
+      "proyecto_ejemplo": "1011 (3)",
+      "usos": 2
+    },
+    "in:Aparición progresiva (video)": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/6798320778182922760/883ad04bd79b502aaa55b5d9b87175ea",
+      "existe": true,
+      "dur": 0.5,
+      "proyecto_ejemplo": "1011 (4)",
+      "usos": 2
+    }
+  },
+  "effects": {
+    "filter:4K": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7426678351957332497/3381cda21304c1eb4664f3bdfe945869",
+      "existe": true,
+      "proyecto_ejemplo": "0918 (1)",
+      "usos": 2
+    },
+    "filter:Sombra": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7239264999258984962/7db6ecbaa3e1ed9eed040247579c4631",
+      "existe": true,
+      "proyecto_ejemplo": "0919 (1)",
+      "usos": 1
+    },
+    "filter:Mejora HD": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7442232228639150609/b8dc71511600efc38fb8f97a46a38169",
+      "existe": true,
+      "proyecto_ejemplo": "0919 (4)",
+      "usos": 9
+    },
+    "filter:Intenso 2": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7358753189421650433/8847598657b88253551fd5d1f2208bb1",
+      "existe": true,
+      "proyecto_ejemplo": "0927 (3)",
+      "usos": 1
+    },
+    "filter:Claro II": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7199880100525920769/3f28be17f60edd4084eb8367cab00014",
+      "existe": true,
+      "proyecto_ejemplo": "1004 (2)",
+      "usos": 1
+    },
+    "filter:Enfoque": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7278664241702261249/d985185586de86505a1cf7841b43dd7e",
+      "existe": true,
+      "proyecto_ejemplo": "1004 (2)",
+      "usos": 1
+    },
+    "filter:Desenfocar": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7309061242323210753/28de524639e4238ecca1d36ef73032b5",
+      "existe": true,
+      "proyecto_ejemplo": "1004 (4)",
+      "usos": 1
+    },
+    "filter:Bokeh": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7442221880838197777/dec7c5f75f568e41cf63d4a810f430a9",
+      "existe": true,
+      "proyecto_ejemplo": "1007 (1)",
+      "usos": 1
+    },
+    "bloom:rayos brillantes": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7194814374001775105/13fd5bb6c22236bb299c266428395180",
+      "existe": true,
+      "proyecto_ejemplo": "1008 (4)",
+      "usos": 2
+    },
+    "filter:BW 3": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7171291296336712194/9ef0971bdfe172ae849ebcdd27cb137f",
+      "existe": true,
+      "proyecto_ejemplo": "1011",
+      "usos": 1
+    },
+    "filter:Desenfoque 2": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7366915042547077649/9a3289615a50ebd47b19ebf483f3bef5",
+      "existe": true,
+      "proyecto_ejemplo": "1011 (7)",
+      "usos": 1
+    }
+  },
+  "video_effects": {
+    "video_effect:Desenfocar": {
+      "path": "C:/Users/USUARIO/AppData/Local/CapCut/User Data/Cache/effect/7399464929830423813/2db7bf49d9349e308ef0f46c39b14abf",
+      "existe": true,
+      "proyecto_ejemplo": "0919 (2)",
+      "usos": 2
+    }
+  }
+}

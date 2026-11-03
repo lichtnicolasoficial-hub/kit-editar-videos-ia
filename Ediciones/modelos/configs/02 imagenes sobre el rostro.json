@@ -1,0 +1,37 @@
+{
+  "_como_usar": "Ejemplo del formato 02: copia este archivo como config.json de la carpeta de trabajo y llena carpeta, camara_mic, wav_mic, keep, correcciones_texto y musica.",
+  "formato": "02",
+  "carpeta": "",
+  "camara_mic": "",
+  "camara_b": null,
+  "offset_b": 0.0,
+  "wav_mic": "",
+  "plano_cerrado": 1.0,
+  "zoom_fijo": true,
+  "ritmo": {
+    "max_clip": 120.0,
+    "min_split": 60.0
+  },
+  "cola_final_s": 0.1,
+  "estilo_subs": {
+    "escala": 1.75,
+    "y": 0.37,
+    "quitar_signos": "¿¡",
+    "nombres": []
+  },
+  "subs_juntas": [],
+  "musica": "",
+  "musica_modo": "inicio",
+  "musica_inicio_s": 63.7,
+  "musica_fade_s": 1.5,
+  "musica_lufs": [
+    -25.5,
+    -25,
+    -25
+  ],
+  "keep": [],
+  "correcciones_texto": {},
+  "cta": null,
+  "sfx": [],
+  "sfx_enfasis": []
+}

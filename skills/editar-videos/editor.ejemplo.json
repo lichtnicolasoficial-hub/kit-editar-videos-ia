@@ -1,0 +1,9 @@
+{
+  "instalacion_pendiente": true,
+  "ediciones": "C:\Users\<usuario>\Documents\Ediciones",
+  "musica": "C:\Users\<usuario>\Documents\Ediciones\musica",
+  "sfx": "",
+  "luts": "",
+  "exportar": "preguntar",
+  "notas": "Lo crea instalar.ps1. Las rutas de música, efectos de sonido y LUTs que falten se preguntan la primera vez."
+}

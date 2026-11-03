@@ -1,0 +1,78 @@
+{
+  "_como_usar": "Ejemplo del formato 01: copia este archivo como config.json de la carpeta de trabajo y llena carpeta, camara_mic, wav_mic, keep, correcciones_texto y musica.",
+  "carpeta": "",
+  "camara_mic": "",
+  "camara_b": "",
+  "offset_b": 0.0,
+  "wav_mic": "",
+  "musica": "",
+  "musica_modo": "final",
+  "musica_lufs": [
+    -26.0,
+    -27.0,
+    -28.0
+  ],
+  "cortes_al_ritmo": true,
+  "ritmo": {
+    "max_clip": 4.0,
+    "min_split": 1.6
+  },
+  "cola_final_s": 1.0,
+  "keep": [],
+  "correcciones_texto": {},
+  "cta": {
+    "palabra": "seguir",
+    "texto": "SEGUIR"
+  },
+  "sfx": [
+    [
+      "Reverse Cymbal Sound Effect.mp3",
+      [],
+      "medio"
+    ],
+    [
+      "Metallic Riser",
+      [],
+      "suave"
+    ],
+    [
+      "ES_Riser Suction 5 - SFX Producer.mp3",
+      [],
+      "medio"
+    ],
+    [
+      "onlymp3.to - Reverse riser 02 - Sound Effects Transition -Nzv63udN5YY-192k-1688477021.mp3",
+      [],
+      "medio"
+    ],
+    [
+      "CINEMATIC sound close to high-pitched tinnitus",
+      [],
+      "suave",
+      "inicio"
+    ],
+    [
+      "ES_Suction Pop 5 - SFX Producer.mp3",
+      [],
+      "suave"
+    ]
+  ],
+  "sfx_enfasis": [
+    [
+      "Woosh Effect 19.wav",
+      "suave"
+    ],
+    [
+      "Woosh Effect 3.wav",
+      "suave"
+    ],
+    [
+      "Remembering woosh",
+      "suave"
+    ]
+  ],
+  "animaciones": {
+    "palabra_clave_entrada": "Enfoque brillante"
+  },
+  "formato": "01"
+}

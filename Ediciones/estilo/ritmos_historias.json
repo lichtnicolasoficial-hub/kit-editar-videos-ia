@@ -1,0 +1,41 @@
+{
+  "_uso": "Ritmos de historias: duraciones de cada plano en orden. En un spec de historias.py se pone \"ritmo\": \"<nombre>\" (o una lista de segundos) y cada toma recibe su duración; la historia dura la suma. Se agregan ritmos nuevos aquí.",
+  "rafaga-12": {
+    "duraciones": [
+      0.3,
+      0.3,
+      0.3,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      2.0,
+      2.0,
+      2.1
+    ],
+    "total": 12.0,
+    "descripcion": "Ráfaga que se desacelera: 3 destellos de 0,3 s (gancho), 3 planos de 1 s, 3 de 2 s y un cierre de 2,1 s. Pedido por el usuario el 23-10-2026 como plantilla para las historias.",
+    "bloques": [
+      {
+        "planos": "1-3",
+        "dur": 0.3,
+        "que": "Detalles con acción que se leen al instante: manos, marcador escribiendo, algo que se mueve (hoja volteándose). Variar la escala: muy cerca -> medio -> abierto."
+      },
+      {
+        "planos": "4-6",
+        "dur": 1.0,
+        "que": "Personas: un gesto, una reacción, una mirada a cámara. Una persona distinta por plano."
+      },
+      {
+        "planos": "7-9",
+        "dur": 2.0,
+        "que": "Lo que está pasando, con aire: quien explica, la conversación, alguien hablando. Cámara estable."
+      },
+      {
+        "planos": "10",
+        "dur": 2.1,
+        "que": "Cierre: plano abierto que muestra el lugar y a todos."
+      }
+    ]
+  }
+}
