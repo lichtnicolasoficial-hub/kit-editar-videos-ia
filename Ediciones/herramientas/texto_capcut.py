@@ -14,7 +14,7 @@ import json, os
 from itertools import combinations
 from PIL import ImageFont
 
-FX = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Cache", "effect")
+FX = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Cache", "effect")
 LINEA = 6.19 / 1080  # line height per (size x scale), as a fraction of the canvas width
 MAX_ANCHO = 0.84  # widest line the user accepted ("sin / distracciones" = 0.82 at scale 1.7)
 # Persona's styles: CapCut font path (under the effect cache), size, italic
@@ -155,7 +155,7 @@ def ajustar(content, escala, max_ancho=MAX_ANCHO, max_lineas=2, gancho=False, es
 
 if __name__ == "__main__":
     import sys
-    D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+    D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
     d = json.load(open(os.path.join(D, sys.argv[1], "draft_content.json"), encoding="utf-8"))
     M = {m["id"]: m for m in d["materials"]["texts"]}
     rows = []

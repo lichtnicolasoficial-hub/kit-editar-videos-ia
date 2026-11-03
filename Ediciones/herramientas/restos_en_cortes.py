@@ -13,7 +13,7 @@ Per clip end, in the clip's own voice file (source time):
 import json, os, subprocess, sys
 import numpy as np
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 NAME = sys.argv[1]
 d = json.load(open(os.path.join(D, NAME, "draft_content.json"), encoding="utf-8"))
 M = {m["id"]: m for k, v in d["materials"].items() if isinstance(v, list) for m in v if isinstance(m, dict) and "id" in m}

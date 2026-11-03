@@ -19,7 +19,7 @@ H = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath
 sys.path.insert(0, H)
 import texto_capcut as TC
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join((os.environ.get("CAPCUT_APPDATA") or os.environ.get("LOCALAPPDATA") or os.path.join(os.path.expanduser("~"), "Movies")), "CapCut", "User Data", "Projects", "com.lveditor.draft")
 CW, CH = 1080, 1920
 LINEA_H = 6.19 / CH  # alto de linea por (size x escala), en fraccion del alto (texto_capcut: 6.19 px por size*escala)
 MARGEN = 0.025       # aire entre el menton y el borde de arriba del texto (se mide desde la caja de la linea)

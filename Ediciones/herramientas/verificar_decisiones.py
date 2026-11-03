@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 A, DEC, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 TW, TH, ROWS = 320, 180, 14
-F = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 19)
+F = ImageFont.truetype(__import__("plataforma").FUENTE, 19)
 dec = json.load(open(DEC, encoding="utf-8"))
 sheets = {}
 

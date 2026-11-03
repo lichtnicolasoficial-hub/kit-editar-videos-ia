@@ -80,7 +80,7 @@ with ThreadPoolExecutor(6) as ex:
 json.dump(cache, open(CACHE, "w", encoding="utf-8"))
 medidas = [cache[clave(tm[3])] if tm[3] else None for tm in tomas]
 
-F = lambda s: ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", s)
+F = lambda s: ImageFont.truetype(__import__("plataforma").FUENTE, s)
 f16, f20, f26 = F(16), F(20), F(26)
 CW, LH, PAD = 3 * FW + 8, 28, 8
 res = {}

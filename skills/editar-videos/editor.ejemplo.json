@@ -1,9 +1,12 @@
 {
+  "_como_usar": "Lo crea el instalador (instalar.ps1 en Windows, instalar.command en Mac). Si falta, cópialo como editor.json con las rutas de la persona. Abajo, el ejemplo de Windows; en Mac: \"sistema\": \"mac\", \"ediciones\": \"/Users/<usuario>/Documents/Ediciones\", \"python\": \"/Users/<usuario>/Documents/Ediciones/.venv/bin/python\".",
   "instalacion_pendiente": true,
-  "ediciones": "C:\Users\<usuario>\Documents\Ediciones",
-  "musica": "C:\Users\<usuario>\Documents\Ediciones\musica",
+  "sistema": "windows",
+  "ediciones": "C:\\Users\\<usuario>\\Documents\\Ediciones",
+  "musica": "C:\\Users\\<usuario>\\Documents\\Ediciones\\musica",
+  "python": "python",
   "sfx": "",
   "luts": "",
   "exportar": "preguntar",
-  "notas": "Lo crea instalar.ps1. Las rutas de música, efectos de sonido y LUTs que falten se preguntan la primera vez."
+  "notas": "Las rutas de música, efectos de sonido y LUTs que falten se preguntan la primera vez."
 }

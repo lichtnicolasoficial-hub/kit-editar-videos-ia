@@ -2,7 +2,7 @@
 import json, os, sys, time
 from collections import Counter
 
-DRAFTS = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+DRAFTS = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 since = time.time() - int(sys.argv[1]) * 86400
 root = json.load(open(os.path.join(DRAFTS, "root_meta_info.json"), encoding="utf-8"))
 for e in root["all_draft_store"]:

@@ -10,7 +10,7 @@ folder, out = sys.argv[1], sys.argv[2]
 thumbs = os.path.join(out, "_thumbs")
 os.makedirs(thumbs, exist_ok=True)
 files = sorted(f for f in glob.glob(os.path.join(folder, "**", "*"), recursive=True) if os.path.splitext(f)[1].lower() in (".mp4", ".mov"))
-FONT = "C\\:/Windows/Fonts/arialbd.ttf"
+FONT = __import__("plataforma").FUENTE_FFMPEG
 index = []
 for n, f in enumerate(files, 1):
     info = json.loads(subprocess.run([FFPROBE, "-v", "error", "-select_streams", "v:0", "-show_entries",

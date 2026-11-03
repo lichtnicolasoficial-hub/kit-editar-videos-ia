@@ -1,7 +1,7 @@
 """Spot-check a generated project: first coloured subtitle, the hook title and one emphasis zoom."""
 import json, os, sys
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 d = json.load(open(os.path.join(D, sys.argv[1], "draft_content.json"), encoding="utf-8"))
 texts = {m["id"]: m for m in d["materials"]["texts"]}
 shown = 0

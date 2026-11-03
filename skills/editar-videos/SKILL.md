@@ -1,6 +1,6 @@
 ---
 name: editar-videos
-description: Edita videos en CapCut (Windows) con 15 formatos probados y acompaña desde cero a quien nunca ha editado. Con principiantes hace preguntas sencillas, define su marca, sus subtítulos y su música, analiza su guion y los videos de referencia que le gustan, y le dice cómo grabar; después arma el proyecto de CapCut completo, manda una vista previa y aplica las correcciones. Formatos: reels hablando a cámara (2 cámaras, imágenes sobre el rostro, subtítulos mixtos, orgánico con subtítulos a los lados), historias de Instagram, trailers y resúmenes de evento, anuncios pagados, testimonios, video web de servicios, serie diaria con voz en off, YouTube largo, clip para carrusel y cortometraje con IA. La primera vez configura el computador. Úsala SIEMPRE que alguien quiera empezar a hacer reels o videos para redes, diga que es su primer video o que no sabe editar, tenga un guion o una idea para revisar antes de grabar, quiera que su video se vea como el de otra persona, pregunte qué subtítulos, música o letra usar, pase un video o una carpeta para editar, pida un reel, anuncio, historia, trailer o resumen, corrija un video o un proyecto de CapCut, o diga "ok", "quedó bien" o "aprobado" sobre un video, aunque no nombre la skill. También con "/editar-videos".
+description: Edita videos en CapCut (Windows o Mac) con 15 formatos probados y acompaña desde cero a quien nunca ha editado. Con principiantes hace preguntas sencillas, define su marca, sus subtítulos y su música, analiza su guion y los videos de referencia que le gustan, y le dice cómo grabar; después arma el proyecto de CapCut completo, manda una vista previa y aplica las correcciones. Formatos: reels hablando a cámara (2 cámaras, imágenes sobre el rostro, subtítulos mixtos, orgánico con subtítulos a los lados), historias de Instagram, trailers y resúmenes de evento, anuncios pagados, testimonios, video web de servicios, serie diaria con voz en off, YouTube largo, clip para carrusel y cortometraje con IA. La primera vez configura el computador. Úsala SIEMPRE que alguien quiera empezar a hacer reels o videos para redes, diga que es su primer video o que no sabe editar, tenga un guion o una idea para revisar antes de grabar, quiera que su video se vea como el de otra persona, pregunte qué subtítulos, música o letra usar, pase un video o una carpeta para editar, pida un reel, anuncio, historia, trailer o resumen, corrija un video o un proyecto de CapCut, o diga "ok", "quedó bien" o "aprobado" sobre un video, aunque no nombre la skill. También con "/editar-videos".
 ---
 
 # Editar videos con IA (CapCut)
@@ -13,6 +13,8 @@ Todo lo que hay aquí salió de corregir videos reales hasta que se aprobaron. C
 Lee [editor.json](editor.json). Si no existe, o dice `"instalacion_pendiente": true`, sigue [references/instalacion.md](references/instalacion.md) antes de cualquier otra cosa.
 
 Lee también [aprendido.md](aprendido.md): son las correcciones de esta persona y **ganan sobre todo lo demás** de esta skill.
+
+**Windows o Mac:** lo dice `"sistema"` en editor.json. Las herramientas se corren siempre con el Python de editor.json (`"python"`): en Windows `python`; en Mac `<EDICIONES>/.venv/bin/python`. En Mac, donde esta skill escribe rutas con `\` (`<EDICIONES>\herramientas\`), van con `/` (`<EDICIONES>/herramientas/`), y los comandos van en Terminal. Lo que cambia entre los dos sistemas (dónde está CapCut, si está abierto, la Papelera) lo resuelve `herramientas/plataforma.py`; `<python> plataforma.py` muestra lo que detectó.
 
 ## 2 · ¿Por dónde empieza esta persona?
 | Lo que dice o trae | Modo |
@@ -120,9 +122,9 @@ Detalle y porqués en [references/reglas-base.md](references/reglas-base.md). L�
 5. **Nada movido, oscuro ni borroso** en un plano sostenido (`estabilidad.py`).
 
 **De seguridad: sus archivos y su dinero.**
-6. **CapCut cerrado** mientras escribes un proyecto. Un archivo `.locked` en la carpeta del proyecto quiere decir que está abierto.
+6. **CapCut cerrado** mientras escribes un proyecto. Un archivo `.locked` en la carpeta del proyecto quiere decir que está abierto. En Mac, corre `validate_draft.py` después de cada escritura: también iguala el `draft_info.json`, la copia que CapCut para Mac guarda del proyecto.
 7. **Sus proyectos se respetan:** un video nuevo es un proyecto nuevo; uno que ya tocó se cambia por dentro y con respaldo (sección 6).
-8. **Borrar es mandar a la Papelera** (`borrar_proyectos.py`), nunca borrar para siempre.
+8. **Borrar es mandar a la Papelera** (`borrar_proyectos.py`, en Windows y en Mac), nunca borrar para siempre.
 9. **Lo que cuesta dinero necesita un sí por cada creación** (Higgsfield, ElevenLabs), con el costo cotizado antes: [references/ia-en-videos.md](references/ia-en-videos.md).
 10. **Música:** la elige y la consigue la persona. No descargues música con derechos; recomienda solo música libre con licencia verificada, y en anuncios pagados, solo esa.
 
@@ -133,7 +135,8 @@ Las rutas de cada persona están en [editor.json](editor.json). En esta skill, `
 - **Herramientas:** `<EDICIONES>\herramientas\` (Python + ffmpeg + faster-whisper).
 - **Datos de estilo** (color, ritmos, catálogos de CapCut, fuentes): `<EDICIONES>\estilo\`.
 - **Una carpeta por video:** `<EDICIONES>\<marca o video>\` (config.json, transcripción, plan.json, vistas previas). Las marcas del modo desde cero tienen su `perfil.md` ahí.
-- **Proyectos de CapCut:** `%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft\<nombre>\`.
+- **Proyectos de CapCut:** en Windows `%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft\<nombre>\`; en Mac `~/Movies/CapCut/User Data/Projects/com.lveditor.draft/<nombre>/`.
+- **Solo Windows:** los `.ps1` de herramientas (colas de armado). En Mac se corren los mismos pasos uno por uno con el Python de editor.json.
 - **Proyectos molde que instaló el kit:** "1004 (2)", "1011", "1011 (1)", "1011 (7)", "1010 (2)", "0919 (2)", "0928 (1)", "1020" y "Molde 16x9 cine". Las herramientas copian de ellos el lienzo, el color y las pistas. No los abras, no los cambies y no los borres. Si un script dice `FileNotFoundError … draft_content.json`, le falta uno de estos moldes: revisa que estén todos.
 - **Música, efectos de sonido y LUTs:** `"musica"`, `"sfx"` y `"luts"` de editor.json. Si uno está vacío y el formato lo necesita, pregunta dónde guarda los suyos. La música va en la carpeta de música, no en Descargas: si se borra de Descargas, CapCut se queda sin ella.
 - **Lo de esta persona:** [aprendido.md](aprendido.md) (sus reglas), [aprobados.md](aprobados.md) (sus videos aprobados) y `mis-formatos\` (sus formatos). Un kit nuevo no los toca.

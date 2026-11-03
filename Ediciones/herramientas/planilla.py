@@ -33,7 +33,7 @@ SINGLE = not cfg.get("camara_b")
 tmp = tempfile.mkdtemp(prefix="planilla_", dir=os.path.join(HERE, "..", "revision"))
 
 # Canvas: 9:16 reels, or the format borrowed from one of the user's projects (testimonials: 3:4 from "1011").
-DRAFTS = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+DRAFTS = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 CW, CH = 1080, 1920
 if plan.get("lienzo_de"):
     _cc = json.load(open(os.path.join(DRAFTS, plan["lienzo_de"], "draft_content.json"), encoding="utf-8"))["canvas_config"]

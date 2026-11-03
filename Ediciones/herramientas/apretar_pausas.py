@@ -19,7 +19,7 @@ Check the result with restos_en_cortes.py (no chopped syllables).
 import json, os, subprocess, sys
 import numpy as np
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 NAME = sys.argv[1]
 
 

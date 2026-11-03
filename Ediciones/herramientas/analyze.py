@@ -1,7 +1,7 @@
 import json, os, sys, statistics as st
 from collections import Counter
 
-DRAFTS = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+DRAFTS = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 PROJECTS = sys.argv[1].split("|")
 OUT = sys.argv[2]
 

@@ -24,13 +24,13 @@ retoque.json: {"proyecto", "nuevo", "plan"?, "realinear_imagenes"?, "cambiar_tom
 import copy, json, os, shutil, subprocess, sys, time, uuid
 import texto_capcut as TC
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 SPEC_P = os.path.abspath(sys.argv[1])
 SPEC = json.load(open(SPEC_P, encoding="utf-8"))
 W = os.path.dirname(SPEC_P)
 FPS = 30
 SIM = sys.argv[sys.argv.index("--simular") + 1] if "--simular" in sys.argv else None
-if not SIM and "CapCut.exe" in subprocess.run(["tasklist", "/FI", "IMAGENAME eq CapCut.exe"], capture_output=True, text=True).stdout:
+if not SIM and "CapCut.exe" in __import__("plataforma").tasklist_capcut( capture_output=True, text=True).stdout:
     sys.exit("CapCut esta abierto: cierralo antes de crear proyectos.")
 SRC = os.path.join(D, SPEC["proyecto"])
 d = json.load(open(os.path.join(SRC, "draft_content.json"), encoding="utf-8"))

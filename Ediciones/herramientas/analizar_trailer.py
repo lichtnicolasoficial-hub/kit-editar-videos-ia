@@ -31,7 +31,7 @@ print("cortes:", " ".join(f"{a:.2f}" for a, _ in shots))
 tiles = []
 tmp = os.path.join(out, "_t")
 os.makedirs(tmp, exist_ok=True)
-FONT = "C\\:/Windows/Fonts/arialbd.ttf"
+FONT = __import__("plataforma").FUENTE_FFMPEG
 for i, (a, b) in enumerate(shots):
     o = os.path.join(tmp, f"{i:03d}.jpg")
     subprocess.run([FF, "-v", "error", "-y", "-ss", f"{(a + b) / 2:.2f}", "-i", src, "-frames:v", "1", "-vf",

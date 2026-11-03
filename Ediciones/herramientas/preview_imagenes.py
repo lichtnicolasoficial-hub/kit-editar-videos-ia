@@ -6,7 +6,7 @@ W = os.path.abspath(sys.argv[1])
 plan = json.load(open(os.path.join(W, sys.argv[2] if len(sys.argv) > 2 else "plan.json"), encoding="utf-8"))
 FF = shutil.which("ffmpeg")
 PW, PH = 540, 960
-FONT = (os.environ["LOCALAPPDATA"].replace("\\", "/") + "/CapCut/User Data/Cache/effect/7540633113777540353/"
+FONT = (__import__("plataforma").APPDATA.replace("\\", "/") + "/CapCut/User Data/Cache/effect/7540633113777540353/"
         "22fcff44f7c0042554e0352f76f7111e/font.ttf").replace(":", "\\:")  # any user's CapCut cache, colon escaped for drawtext
 SUB = plan.get("estilo_subs") or {}
 import color_adaptativo as CA  # HDR clips through the tone map + an approximation of the user's grade

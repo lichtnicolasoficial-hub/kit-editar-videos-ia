@@ -7,7 +7,7 @@ import os, shutil, subprocess, sys, tempfile
 
 SRC, OUT, NAMES = sys.argv[1], sys.argv[2], sys.argv[3:]
 FF, FP = shutil.which("ffmpeg"), shutil.which("ffprobe")
-FONT = "C\\:/Windows/Fonts/arialbd.ttf"
+FONT = __import__("plataforma").FUENTE_FFMPEG
 tmp = tempfile.mkdtemp()
 rows = []
 for n in NAMES:

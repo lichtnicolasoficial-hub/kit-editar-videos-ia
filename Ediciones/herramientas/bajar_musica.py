@@ -8,8 +8,8 @@ import json, os, shutil, subprocess, sys, time
 
 DB = float(sys.argv[1])
 FACTOR = 10 ** (-abs(DB) / 20)
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
-if "CapCut.exe" in subprocess.run(["tasklist", "/FI", "IMAGENAME eq CapCut.exe"], capture_output=True, text=True).stdout:
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
+if "CapCut.exe" in __import__("plataforma").tasklist_capcut( capture_output=True, text=True).stdout:
     sys.exit("CapCut esta abierto: cierralo antes de modificar proyectos.")
 BK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "backups", time.strftime("%Y%m%d-%H%M%S") + "_musica")
 for name in sys.argv[2:]:

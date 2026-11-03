@@ -1,7 +1,7 @@
 """Make draft_content.id equal the main timeline id (what CapCut expects). Usage: fix_timeline_id.py "<project>" """
 import json, os, sys
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 F = os.path.join(D, sys.argv[1])
 tl = json.load(open(os.path.join(F, "Timelines", "project.json"), encoding="utf-8"))["main_timeline_id"]
 for d in (F, os.path.join(F, "Timelines", tl)):

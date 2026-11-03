@@ -9,7 +9,7 @@ Prints every subtitle that starts more than the threshold before/after its first
 import difflib, json, os, re, subprocess, sys, unicodedata
 import numpy as np
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 NAME = sys.argv[1]
 OUT = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else os.path.join(
     os.environ.get("TEMP", "."), "revisar_subs_voz")

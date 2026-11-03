@@ -1,7 +1,7 @@
 """Show how CapCut stores given animations (and the segment they belong to). Usage: ver_animacion.py "<name>" ["<name>" ...]"""
 import glob, json, os, sys
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 wanted = set(sys.argv[1:])
 found = set()
 for f in glob.glob(os.path.join(D, "*", "draft_content.json")):

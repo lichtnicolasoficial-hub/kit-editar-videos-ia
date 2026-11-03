@@ -124,7 +124,7 @@ for t in d["tracks"]:
 etiq = None
 if ETIQ:
     etiq = Image.new("RGBA", (W, H), (0, 0, 0, 0)); de = ImageDraw.Draw(etiq)
-    fe = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", W // 48)
+    fe = ImageFont.truetype(__import__("plataforma").FUENTE, W // 48)
     de.rectangle((0, 0, W // 4.2, W // 28), fill=(0, 0, 0, 150)); de.text((W // 96, W // 220), ETIQ, font=fe, fill=(255, 220, 0, 255))
 
 # ---------------------------------------------------------------- video

@@ -16,7 +16,7 @@ res = json.load(open(dst, encoding="utf-8")) if os.path.exists(dst) else {}
 if "--cpu" in sys.argv:
     model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
 else:
-    model = WhisperModel("large-v3-turbo", device="cuda", compute_type="float16")
+    model = WhisperModel("large-v3-turbo", device=__import__("plataforma").WHISPER[0], compute_type=__import__("plataforma").WHISPER[1])
 for i, c in enumerate(lista):
     if c["clip"] in res:
         continue

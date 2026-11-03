@@ -16,7 +16,7 @@ MIN, POR, HILOS = opt("--min", 2.0), opt("--por", 20), opt("--hilos", 8)
 OUT, PRE, FOLDERS = args[0], args[1], args[2:]
 os.makedirs(OUT, exist_ok=True)
 TMP = os.path.join(OUT, "_tmp"); os.makedirs(TMP, exist_ok=True)
-FONT = r"C\:/Windows/Fonts/arialbd.ttf"
+FONT = __import__("plataforma").FUENTE_FFMPEG
 TW, TH = 256, 144
 
 

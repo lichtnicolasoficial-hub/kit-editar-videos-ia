@@ -10,7 +10,7 @@ SPEC = json.load(open(sys.argv[1], encoding="utf-8"))
 OUT = sys.argv[2]
 ONLY = sys.argv[3] if len(sys.argv) > 3 else None
 FF = shutil.which("ffmpeg")
-FONT = "C\\:/Windows/Fonts/arialbd.ttf"
+FONT = __import__("plataforma").FUENTE_FFMPEG
 W, H = 2160, 3840
 TW, TH = 216, 384
 os.makedirs(OUT, exist_ok=True)

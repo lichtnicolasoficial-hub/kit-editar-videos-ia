@@ -1,7 +1,7 @@
 """Structural checks on a generated CapCut project. Usage: python validate_draft.py "<project name>" """
 import json, os, sys
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 F = os.path.join(D, sys.argv[1])
 d = json.load(open(os.path.join(F, "draft_content.json"), encoding="utf-8"))
 
@@ -52,3 +52,4 @@ print("indice: primero =", root["all_draft_store"][0]["draft_name"], "| proyecto
 for f in ("draft_meta_info.json", os.path.join("Timelines", "project.json"), "timeline_layout.json"):
     json.load(open(os.path.join(F, f), encoding="utf-8"))
 print("auxiliares OK | Timelines:", os.listdir(os.path.join(F, "Timelines")))
+__import__("plataforma").espejo_mac(F)

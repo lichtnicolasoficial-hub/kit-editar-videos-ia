@@ -7,7 +7,7 @@ content (root + Timelines) are patched after a backup.
 """
 import json, os, shutil, sys, time
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 F = os.path.join(D, sys.argv[1])
 cam, delta = sys.argv[2], int(round(float(sys.argv[3]) * 1e6))
 backup = os.path.join(sys.argv[4], f"backup_{sys.argv[1].replace(' ', '_')}_{time.strftime('%H%M%S')}")

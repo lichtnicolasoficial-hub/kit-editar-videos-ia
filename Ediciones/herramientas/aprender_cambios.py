@@ -8,7 +8,7 @@ import json, os, sys
 from collections import Counter
 
 W, NAME = sys.argv[1], sys.argv[2]
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 d = json.load(open(os.path.join(D, NAME, "draft_content.json"), encoding="utf-8"))
 plan = json.load(open(os.path.join(W, "plan.json"), encoding="utf-8"))
 M = {m["id"]: m for k, v in d["materials"].items() if isinstance(v, list) for m in v if isinstance(m, dict) and "id" in m}

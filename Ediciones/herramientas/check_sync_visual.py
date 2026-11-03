@@ -5,7 +5,7 @@ Usage: python check_sync_visual.py "<project>" <workdir with config.json> <out.j
 """
 import json, os, shutil, subprocess, sys
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 d = json.load(open(os.path.join(D, sys.argv[1], "draft_content.json"), encoding="utf-8"))
 cfg = json.load(open(os.path.join(sys.argv[2], "config.json"), encoding="utf-8"))
 FFMPEG = shutil.which("ffmpeg")

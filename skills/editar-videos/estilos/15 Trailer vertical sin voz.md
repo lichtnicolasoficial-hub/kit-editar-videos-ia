@@ -37,5 +37,5 @@
 - **Si la persona corre el video sin la música, hay que volver a sincronizar los golpes.**
 
 ## Cómo se arma
-- `spec.json` (los campos están en el docstring de `trailer.py`) → `trailer.py` → `cola_trailer.ps1 -Work <carpeta> -Nombre "<nombre>"`.
+- `spec.json` (los campos están en el docstring de `trailer.py`) → `trailer.py` → `cola_trailer.ps1 -Work <carpeta> -Nombre "<nombre>"` en Windows. En Mac, los mismos pasos uno por uno: `trailer.py <carpeta>/spec.json <carpeta>`, `borrar_proyectos.py "<nombre>"` si ya existía, `build_draft.py <carpeta>/plan.json "<nombre>"` y `validate_draft.py "<nombre>"`.
 - Canción: `mapa_cancion.py`, `pulso_cancion.py`, `empalme_musica.py`, `golpes_musica.py`.

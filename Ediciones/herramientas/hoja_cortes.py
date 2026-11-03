@@ -12,8 +12,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 A, OUT, ITEMS = sys.argv[1], sys.argv[2], sys.argv[3:]
 TW, TH, COLS, MAXROWS = 320, 180, 6, 8
-F = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 22)
-FS = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 26)
+F = ImageFont.truetype(__import__("plataforma").FUENTE, 22)
+FS = ImageFont.truetype(__import__("plataforma").FUENTE, 26)
 
 
 def calidad(fr):

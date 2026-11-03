@@ -73,8 +73,10 @@ Copiar (Join-Path $kit "plantillas-capcut") (Join-Path $Ediciones "kit\plantilla
 if (-not (Test-Path $ed)) {
     $nuevo = [ordered]@{
         instalacion_pendiente = $true
+        sistema = "windows"
         ediciones = $Ediciones
         musica = (Join-Path $Ediciones "musica")
+        python = "python"
         sfx = ""
         luts = ""
         exportar = "preguntar"

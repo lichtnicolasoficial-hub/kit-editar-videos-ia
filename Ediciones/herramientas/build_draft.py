@@ -7,11 +7,11 @@ Usage: python build_draft.py <plan.json> <project name>
 """
 import copy, json, os, re, shutil, subprocess, sys, time, uuid
 
-DRAFTS = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+DRAFTS = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 TEMPLATE, SKELETON = "1004 (2)", "1011 (1)"
 FFMPEG, FFPROBE = shutil.which("ffmpeg"), shutil.which("ffprobe")
 # errors="replace": with CapCut closed, tasklist answers "INFORMACIÓN: ..." in the console code page (not UTF-8)
-tasks = subprocess.run(["tasklist", "/FI", "IMAGENAME eq CapCut.exe"], capture_output=True, text=True,
+tasks = __import__("plataforma").tasklist_capcut( capture_output=True, text=True,
                        errors="replace").stdout
 if "CapCut.exe" in tasks:
     sys.exit("CapCut esta abierto: cierralo antes de generar (CapCut reescribe su indice de proyectos al salir).")
@@ -370,7 +370,7 @@ def soften_shadow(m, styles):
 
 
 # Persona's subtitle fonts (subtitulos_mixtos.py "runs"): CapCut cache effect id + file, size relative to the base size 10.
-_FX = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Cache", "effect").replace("\\", "/")
+_FX = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Cache", "effect").replace("\\", "/")
 RUN_FONTS = {
     "light": ("7483037248988990775", "74a69527a749d812702af1bff10b81ad/font.ttf", "Montserrat Light", 10, False),
     "bold": ("7415664293070343429", "166fa18cb4a14910b2f70db3d60274d6/Montserrat-Bold.otf", "Montserrat Bold", 10, False),

@@ -8,7 +8,7 @@ It also lists video stretches with no voice under them and voice that runs past 
 """
 import json, os, sys
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 
 
 def rango(s):

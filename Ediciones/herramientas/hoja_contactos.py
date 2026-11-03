@@ -8,7 +8,7 @@ import json, os, shutil, subprocess, sys
 SRC, OUT = sys.argv[1], sys.argv[2]
 PER = int(sys.argv[3]) if len(sys.argv) > 3 else 12
 FF, FP = shutil.which("ffmpeg"), shutil.which("ffprobe")
-FONT = "C\\:/Windows/Fonts/arialbd.ttf"
+FONT = __import__("plataforma").FUENTE_FFMPEG
 os.makedirs(OUT, exist_ok=True)
 clips = []
 for f in sorted(os.listdir(SRC)):

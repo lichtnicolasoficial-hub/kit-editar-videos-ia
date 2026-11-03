@@ -6,7 +6,7 @@ root_meta_info.json (backed up before). Same procedure as retocar_proyecto.py. C
 """
 import copy, json, os, shutil, subprocess, sys, time, uuid
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 
 
 def uid():
@@ -15,7 +15,7 @@ def uid():
 
 def capcut_cerrado():
     # errors="replace": with CapCut closed, tasklist answers "INFORMACIÓN: ..." in the console code page
-    tasks = subprocess.run(["tasklist", "/FI", "IMAGENAME eq CapCut.exe"], capture_output=True, text=True,
+    tasks = __import__("plataforma").tasklist_capcut( capture_output=True, text=True,
                            errors="replace").stdout
     if "CapCut.exe" in tasks:
         sys.exit("CapCut esta abierto: cierralo antes de generar.")

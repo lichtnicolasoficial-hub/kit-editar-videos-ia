@@ -9,7 +9,7 @@ import texto_capcut as TC
 
 NAME, W = sys.argv[1], os.path.abspath(sys.argv[2])
 OUT = os.path.join(W, sys.argv[3] if len(sys.argv) > 3 else "plan_draft.json")
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 d = json.load(open(os.path.join(D, NAME, "draft_content.json"), encoding="utf-8"))
 M = {m["id"]: m for k, v in d["materials"].items() if isinstance(v, list) for m in v if isinstance(m, dict) and "id" in m}
 base = json.load(open(os.path.join(W, "plan.json"), encoding="utf-8")) if os.path.exists(os.path.join(W, "plan.json")) else {}

@@ -1,10 +1,11 @@
 # Herramientas y CapCut
 
-Todo está en `<EDICIONES>\herramientas\` (la carpeta `"ediciones"` de [editor.json](../editor.json)). Cada script dice para qué sirve en la primera línea de su docstring: si dudas, léelo. Se corren con `python`, no con `python -I` (con `-I` no encuentran `copiar_proyecto`).
+Todo está en `<EDICIONES>\herramientas\` (la carpeta `"ediciones"` de [editor.json](../editor.json)). Cada script dice para qué sirve en la primera línea de su docstring: si dudas, léelo. Se corren con el Python de editor.json (`"python"`: en Windows `python`, en Mac `<EDICIONES>/.venv/bin/python`), sin `-I` (con `-I` no encuentran `copiar_proyecto`). Funcionan en Windows y en Mac: lo que cambia entre los dos (dónde está CapCut, si está abierto, la Papelera, la fuente de las hojas, la tarjeta NVIDIA) está en `plataforma.py`.
 
 ## Lo que tiene que estar instalado
 - Python 3.12 con faster-whisper (modelo large-v3-turbo), numpy y pillow.
-- ffmpeg 7 o más nuevo (winget `Gyan.FFmpeg`). Si una terminal nueva no lo encuentra, abre otra para que tome el PATH.
+- ffmpeg 7 o más nuevo (Windows: winget `Gyan.FFmpeg`; Mac: `brew install ffmpeg`). Si una terminal nueva no lo encuentra, abre otra para que tome el PATH.
+- En Mac, Python y los paquetes van en el entorno `<EDICIONES>/.venv` ([instalacion.md](instalacion.md)). Sin tarjeta NVIDIA (siempre en Mac), la transcripción y el análisis de video van por la CPU: más lentos, el resultado es el mismo.
 - En ffmpeg nuevo los filtros largos se pasan como `-/filter_complex <archivo>`; `-filter_complex_script` ya no existe. La línea de comandos de Windows tiene un límite de 32K.
 - No abras muchos decodificadores 4K HEVC a la vez: se queda sin memoria. Renderiza por clip y luego concatena.
 
@@ -29,11 +30,13 @@ Todo está en `<EDICIONES>\herramientas\` (la carpeta `"ediciones"` de [editor.j
 | Proyectos nuevos desde clips | `proyecto_clips.py "<origen>" "<nuevo>" <lista.json>` (lienzo de otro proyecto, como "1020" para 16:9), `vertical_evento.py` (9:16 desde horizontal), `historias.py` + `ritmos.py`, `unir_planes.py` (video grabado en varios clips), `cortar_voz.py` (voz sola) |
 | Material de un evento | `hojas_rapidas.py`, `hoja_contactos.py`, `analisis_cortes.py` → `hoja_cortes.py` → `verificar_decisiones.py` → `aplicar_cortes.py` (el mejor momento de cada clip), `estabilidad.py` (¿sirve este tramo para un plano sostenido?), `renombrar_evento.py plan\|aplicar\|deshacer` + `reconectar_rutas.py` |
 | Reparar | `arreglar_ids_duplicados.py`, `efectos_ajenos.py` ("Mejorar voz" que toca la copia de otro clip), `fix_timeline_id.py` |
-| Ordenar | `borrar_proyectos.py` (a la Papelera) |
+| Ordenar | `borrar_proyectos.py` (a la Papelera, en Windows y en Mac) |
+| Windows o Mac | `plataforma.py`: qué sistema es, dónde están los proyectos de CapCut, si CapCut está abierto. Los `.ps1` (colas de armado) son solo de Windows: en Mac se corren sus pasos uno por uno |
 | Analizar una referencia | `analizar_trailer.py "<video>" "<carpeta>"`: cortes, largo de cada plano, una hoja con un cuadro por plano y el volumen por segundo |
 
 ## Formato del proyecto de CapCut
-- **Dónde:** `%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft\<nombre>\draft_content.json` (JSON plano). Tiempos en microsegundos. Las herramientas se hicieron con CapCut 9.6: con otra versión, revisa el primer proyecto con `validate_draft.py` y abriéndolo.
+- **Dónde:** `<proyectos>\<nombre>\draft_content.json` (JSON plano). `<proyectos>` es `%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft` en Windows y `~/Movies/CapCut/User Data/Projects/com.lveditor.draft` en Mac (`plataforma.DRAFTS`). Tiempos en microsegundos. Las herramientas se hicieron con CapCut 9.6 en Windows: con otra versión o en Mac, revisa el primer proyecto con `validate_draft.py` y abriéndolo.
+- **En Mac** CapCut guarda también `draft_info.json`, una copia del proyecto. `validate_draft.py` la iguala con `draft_content.json` (`plataforma.espejo_mac`), así que va después de cada escritura. Si una versión nueva de CapCut guarda el proyecto cifrado (no es JSON), las herramientas no pueden escribir en ella.
 - **Estructura:** las pistas apuntan a `materials` por id.
 - **Copias:** hay otra copia en `Timelines/<main_timeline_id>/`, y **`draft_content.id` tiene que ser igual a `main_timeline_id`**; si no, el proyecto no abre.
 - **Transformaciones:** en mitades del lienzo, con y hacia arriba. Una foto se ajusta al lienzo y luego se escala.
@@ -54,8 +57,8 @@ Cuando no hay una herramienta general para el cambio, va un script propio en la 
 
 ## Exportar (solo si lo pide)
 Lo normal es que la persona exporte desde CapCut. Si pide que lo hagas tú y hay control de pantalla:
-- CapCut no exporta con menos de **5 GB libres** en C: (míralo con `Get-PSDrive C`). Liberar espacio lo decide la persona.
-- Inicio → abrir el proyecto → "Exportar" (arriba a la derecha) o **Ctrl+E**. Nombre de máximo 50 caracteres, sin el "vN". Ajustes: 1080P, tasa "Más alto", H.264, mp4, 30 fps.
+- CapCut no exporta con menos de **5 GB libres** (Windows: `Get-PSDrive C`; Mac: `df -h ~`). Liberar espacio lo decide la persona.
+- Inicio → abrir el proyecto → "Exportar" (arriba a la derecha) o **Ctrl+E** (en Mac, **Cmd+E**). Nombre de máximo 50 caracteres, sin el "vN". Ajustes: 1080P, tasa "Más alto", H.264, mp4, 30 fps.
 - Al terminar: **"Cerrar"** (nunca "Compartir") → Menú → "Volver a la página de inicio".
 - Pregunta dónde guardarlo; por defecto, en la carpeta de los crudos.
 

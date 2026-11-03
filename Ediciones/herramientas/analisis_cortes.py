@@ -44,7 +44,7 @@ def analizar(path, out_dir):
         return name, "ya estaba"
     codec = subprocess.run([shutil.which("ffprobe"), "-v", "error", "-select_streams", "v:0", "-show_entries",
                             "stream=codec_name", "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip()
-    if codec == "hevc":  # CAM2: NVDEC decodes and scales on the GPU (h264 4:2:2 10-bit of CAM1 cannot)
+    if codec == "hevc" and __import__("plataforma").CUDA:  # CAM2: NVDEC decodes and scales on the GPU (h264 4:2:2 10-bit of CAM1 cannot)
         cmd = [FF, "-v", "error", "-hwaccel", "cuda", "-hwaccel_output_format", "cuda", "-i", path, "-an", "-vf",
                f"scale_cuda={W}:{H}:format=nv12,hwdownload,format=nv12,fps=10,format=rgb24", "-f", "rawvideo", "-"]
     else:

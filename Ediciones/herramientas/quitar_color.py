@@ -6,7 +6,7 @@ colour a word goes back to a single white style. All copies of the content are p
 """
 import json, os, shutil, sys, time
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 F = os.path.join(D, sys.argv[1])
 backup = os.path.join(sys.argv[2], f"backup_{sys.argv[1].replace(' ', '_')}_{time.strftime('%H%M%S')}")
 WHITE = [1, 1, 1]

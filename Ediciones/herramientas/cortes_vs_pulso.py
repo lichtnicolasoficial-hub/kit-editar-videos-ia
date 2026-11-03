@@ -7,7 +7,7 @@ generales se iba a contratiempo en Don't You Worry Child y A Sky Full of Stars (
 Fuera de 107-143 BPM ajustar LO_BPM / HI_BPM."""
 import json, os, shutil, subprocess, sys
 import numpy as np
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 FF = shutil.which("ffmpeg")
 LO_BPM, HI_BPM = 107, 143
 arg = sys.argv[1]

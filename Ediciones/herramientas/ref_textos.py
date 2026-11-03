@@ -2,7 +2,7 @@
 import json, os, sys
 from collections import Counter
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 
 
 def hexc(rgb):

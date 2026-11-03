@@ -12,20 +12,31 @@ Uso: python instalar_plantillas.py <carpeta plantillas-capcut> [--drafts <carpet
 """
 import json, os, re, shutil, subprocess, sys, time
 
+ORIGEN = os.path.abspath(sys.argv[1])
+EDICIONES = os.path.dirname(os.path.dirname(ORIGEN))
+sys.path.insert(0, os.path.join(EDICIONES, "herramientas"))
+import plataforma  # Windows o Mac: dónde está CapCut y si está abierto
+
 CASA_VIEJA = "C:/Users/USUARIO"
+APPDATA_VIEJA = CASA_VIEJA + "/AppData/Local"
 CASA = os.path.expanduser("~").replace("\\", "/")
+APPDATA = plataforma.APPDATA.replace("\\", "/")
 TEXTO = (".json", ".py", ".tmp", "")  # "" = archivos sin extension de los moldes (loudness, etc.)
 
 
 def cambiar_casa(txt):
     """C:/Users/USUARIO -> la carpeta de usuario de este computador, en sus tres formas (/, \\ y \\\\ de JSON)."""
-    if CASA.lower() == CASA_VIEJA.lower():
-        return txt
-    fin = r"(?=[\\/\"']|$)"
-    for v, n in ((CASA_VIEJA.replace("/", "\\\\"), CASA.replace("/", "\\\\")),
-                 (CASA_VIEJA.replace("/", "\\"), CASA.replace("/", "\\")), (CASA_VIEJA, CASA)):
-        txt = re.sub(re.escape(v) + fin, lambda m: n, txt)
-    return txt
+    # C:/Users/USUARIO/AppData/Local (donde vive "CapCut/User Data", que en Mac es ~/Movies) va antes que
+    # C:/Users/USUARIO; todo en UNA pasada, para que lo ya cambiado no se vuelva a cambiar
+    return PATRON.sub(lambda m: CAMBIOS[m.group(1)], txt) if CAMBIOS else txt
+
+
+CAMBIOS = {}
+for _vieja, _nueva in ((APPDATA_VIEJA, APPDATA), (CASA_VIEJA, CASA)):
+    if _vieja.lower() != _nueva.lower():
+        for _sep in ("\\\\", "\\", "/"):
+            CAMBIOS.setdefault(_vieja.replace("/", _sep), _nueva.replace("/", _sep))
+PATRON = re.compile("(" + "|".join(re.escape(v) for v in sorted(CAMBIOS, key=len, reverse=True)) + r")(?=[\\/\"']|$)")
 
 
 def cambiar_casa_en(carpeta):
@@ -45,11 +56,9 @@ def cambiar_casa_en(carpeta):
                 n += 1
     return n
 
-ORIGEN = os.path.abspath(sys.argv[1])
 PRUEBA = "--prueba" in sys.argv
-D = sys.argv[sys.argv.index("--drafts") + 1] if "--drafts" in sys.argv else \
-    os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
-FX = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Cache", "effect")
+D = sys.argv[sys.argv.index("--drafts") + 1] if "--drafts" in sys.argv else plataforma.DRAFTS
+FX = os.path.join(plataforma.APPDATA, "CapCut", "User Data", "Cache", "effect")
 FUENTES = [  # (id del recurso, archivo, nombre en CapCut, formatos que la usan)
     ("7483037248988990775", "74a69527a749d812702af1bff10b81ad/font.ttf", "Montserrat Light", "03, 10"),
     ("7415664293070343429", "166fa18cb4a14910b2f70db3d60274d6/Montserrat-Bold.otf", "Montserrat Bold", "03, 09, 12"),
@@ -62,8 +71,7 @@ if not os.path.isdir(D) or not os.path.isfile(os.path.join(D, "root_meta_info.js
     sys.exit(f"No encuentro los proyectos de CapCut en {D}.\n"
              "Abre CapCut una vez, crea un proyecto vacío, ciérralo y vuelve a correr esto.")
 if not PRUEBA and "--drafts" not in sys.argv:
-    tareas = subprocess.run(["tasklist", "/FI", "IMAGENAME eq CapCut.exe"], capture_output=True, text=True).stdout
-    if "CapCut.exe" in tareas:
+    if plataforma.capcut_abierto():
         sys.exit("CapCut está abierto: ciérralo y vuelve a correr esto.")
 
 info = json.load(open(os.path.join(ORIGEN, "entradas.json"), encoding="utf-8"))
@@ -105,7 +113,6 @@ for nombre, entrada in info["entradas"].items():
     root["all_draft_store"].append(json.loads(cambiar_casa(cambiar_ruta(json.dumps(entrada, ensure_ascii=False)))))
 
 # la carpeta de usuario en los datos de estilo y los modelos (no hace nada si ya se cambió)
-EDICIONES = os.path.dirname(os.path.dirname(ORIGEN))
 for sub in ("estilo", "modelos"):
     if not PRUEBA and os.path.isdir(os.path.join(EDICIONES, sub)):
         n = cambiar_casa_en(os.path.join(EDICIONES, sub))

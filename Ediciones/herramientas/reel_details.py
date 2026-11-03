@@ -2,7 +2,7 @@
 import json, os, sys
 from collections import Counter, defaultdict
 
-DRAFTS = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+DRAFTS = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 US = 1e6
 
 for name in sys.argv[1].split("|"):

@@ -86,7 +86,7 @@ for titulo, para, refs in GRUPOS:
 with ThreadPoolExecutor(6) as ex:
     list(ex.map(lambda c: cuadro(c["clip"], c["t"]), cat))
 
-F = lambda s: ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", s)
+F = lambda s: ImageFont.truetype(__import__("plataforma").FUENTE, s)
 f22, f30 = F(22), F(30)
 W, H, COLS = 480, 270, 6
 filas = []

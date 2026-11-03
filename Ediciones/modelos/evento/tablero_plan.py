@@ -14,7 +14,7 @@ PLAN = sys.argv[1] if len(sys.argv) > 1 else os.path.join(AQUI, "plan_dia2_v0.js
 plan = json.load(open(PLAN, encoding="utf-8"))
 CLIPS = json.load(open(os.path.join(AQUI, "..", "dia2_clips.json"), encoding="utf-8"))
 MAPA = os.path.join(AQUI, "..", "..", "trailer", "v2", "analisis", "mapa_v2.txt")
-LOGO = glob.glob(os.path.join(os.environ["USERPROFILE"], "Desktop", "<carpeta del material>", "8 Graficos y logos", "*.png"))
+LOGO = glob.glob(os.path.join(os.path.expanduser("~"), "Desktop", "<carpeta del material>", "8 Graficos y logos", "*.png"))
 TMP = os.path.join(AQUI, "hojas", "_tmp_plan"); os.makedirs(TMP, exist_ok=True)
 SUBIR = os.path.join(AQUI, "frame_to_frame", "subir"); os.makedirs(SUBIR, exist_ok=True)
 TW, TH = 224, 126
@@ -80,7 +80,7 @@ for a in plan["actos"]:
 with ThreadPoolExecutor(6) as ex:
     list(ex.map(lambda x: cuadro(*x), trabajos))
 
-F = lambda s: ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", s)
+F = lambda s: ImageFont.truetype(__import__("plataforma").FUENTE, s)
 f12, f14, f18, f22 = F(13), F(15), F(19), F(24)
 LW, PAD, COLS = 300, 6, 12
 MAG, CIAN, ROJO = (230, 40, 160), (40, 200, 230), (230, 40, 40)

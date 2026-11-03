@@ -1,7 +1,7 @@
 """Compare the generated plan's video track with the project's current one (to see edits made in CapCut)."""
 import json, os, sys
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 d = json.load(open(os.path.join(D, sys.argv[1], "draft_content.json"), encoding="utf-8"))
 plan = json.load(open(sys.argv[2], encoding="utf-8"))
 segs = d["tracks"][0]["segments"]

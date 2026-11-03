@@ -7,7 +7,7 @@ cache path and whether it still exists, plus one example project to clone the ex
 import glob, json, os, sys
 from collections import defaultdict
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 cat = defaultdict(dict)
 for f in glob.glob(os.path.join(D, "*", "draft_content.json")):
     proj = os.path.basename(os.path.dirname(f))

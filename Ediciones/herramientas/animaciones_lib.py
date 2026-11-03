@@ -4,7 +4,7 @@ The generator copies these verbatim into new projects (they point to effect file
 """
 import glob, json, os, sys
 
-D = os.path.join(os.environ["LOCALAPPDATA"], "CapCut", "User Data", "Projects", "com.lveditor.draft")
+D = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
 lib = {}
 for f in glob.glob(os.path.join(D, "*", "draft_content.json")):
     try:

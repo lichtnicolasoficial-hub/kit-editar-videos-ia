@@ -108,7 +108,7 @@ json.dump(plan, open(os.path.join(W, "plan.json"), "w", encoding="utf-8"), ensur
 lens = [t["t_dur_us"] / 1e6 for t in timeline]
 print(f"plan: {len(timeline)} tomas ({min(lens):.2f}-{max(lens):.2f}s), {len(textos)} textos, {total:.2f}s")
 
-FONT = SPEC["fuente"]["path"].replace(":", "\\:") if SPEC.get("fuente") else "C\\:/Windows/Fonts/arialbd.ttf"
+FONT = SPEC["fuente"]["path"].replace(":", "\\:") if SPEC.get("fuente") else __import__("plataforma").FUENTE_FFMPEG
 PW, PH = 540, 960
 
 
@@ -132,7 +132,7 @@ if "--hoja" in sys.argv:  # first and last frame of every shot, to catch blur an
             o = os.path.join(tmp, f"{c['shot']:02d}_{j}.jpg")
             lab = f"{c['shot']} {c['t_start_us'] / 1e6:.2f} {os.path.basename(c['path'])[-8:-4]}@{tt:.1f}" if j == 0 else f"{tt:.1f}"
             subprocess.run([FF, "-v", "error", "-y", "-ss", f"{tt:.2f}", "-i", c["path"], "-frames:v", "1", "-vf",
-                            f"{vf_fill(c, 135, 240)},drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='{lab}':x=2:y=2:"
+                            f"{vf_fill(c, 135, 240)},drawtext=fontfile='{FONT}':text='{lab}':x=2:y=2:"
                             f"fontsize=11:fontcolor=yellow:box=1:boxcolor=black@0.6", o], check=True)
             tiles.append(o)
     # pairs side by side, 12 pairs per row
@@ -196,9 +196,9 @@ if "--preview" in sys.argv:  # cuts + caps text + music (no grading, no CapCut t
                 pngs.append((k, wd, ht, x0, y0))
                 k += 1
     elif lg:
-        draw.append(f"drawtext=fontfile='C\\:/Windows/Fonts/arial.ttf':text='A T M A':fontsize=70:fontcolor=white:"
+        draw.append(f"drawtext=fontfile='{FONT}':text='M A R C A':fontsize=70:fontcolor=white:"
                     f"x=(w-tw)/2:y=h*0.42:enable='between(t,{lg['t']:.3f},{lg['t'] + lg['dur']:.3f})',"
-                    f"drawtext=fontfile='C\\:/Windows/Fonts/georgia.ttf':text='LOGO':fontsize=40:fontcolor=0xb9a6ff:"
+                    f"drawtext=fontfile='{FONT}':text='LOGO':fontsize=40:fontcolor=0xb9a6ff:"
                     f"x=(w-tw)/2:y=h*0.52:enable='between(t,{lg['t']:.3f},{lg['t'] + lg['dur']:.3f})'")
     last = "[vt]" if pngs else "[v]"
     fl.append("[base]" + (",".join(draw) or "null") + last)
