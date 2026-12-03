@@ -52,6 +52,7 @@ ACTIVE = db > -45
 END_THR = max(float(np.percentile(db, 10)) + 15, float(np.percentile(db, 95)) - 38)
 
 
+MARGEN_KEEP = float(CFG.get("margen_keep", 0.45))
 PAUSE_MAX = CFG.get("pausa_max", 0.35)  # pauses shorter than this stay in the cut (testimonials: 0.9 s, fewer jump cuts)
 
 
@@ -175,7 +176,9 @@ for ri, rng in enumerate(KEEP):
     # The editor's range is authoritative: Whisper can stretch a neighbouring word across the pause into it
     # (Reel 13 "si", Reel 11 hook), which used to push the search window past the real start of the sentence.
     lo, hi = min(lo, rng[0]), max(hi, rng[1])
-    lo, hi = max(lo, rng[0] - 0.45), min(hi, rng[1] + 0.45)
+    # 21-11-2026 (anuncio C6759): con ruido de sala alto (-28 dB) todo cuenta como voz y el corte se llevaba los 0,45 s
+    # de colchón enteros (ruido antes de la primera palabra): config "margen_keep" lo achica (por defecto 0,45)
+    lo, hi = max(lo, rng[0] - MARGEN_KEEP), min(hi, rng[1] + MARGEN_KEEP)
     regs = speech_regions(lo, hi)
     # Only fall back to Whisper's span when no sound at all overlaps the word (very quiet syllable).
     for i in idxs:
@@ -261,6 +264,11 @@ timeline = []
 # suaves para tener cierto dinamismo"). The scale drifts slowly (vel = scale units per second), each clip starts where
 # the last one ended and the direction alternates (in, out, in...) between the two limits.
 ZS = CFG.get("zoom_suave")
+# config "sin_zooms" (18-11-2026, IMG_0226/IMG_0230: "hazlo con el 01 pero sin zooms"): every clip at the user's framing,
+# no fake close-up for the single-camera "B" shots, no slow zooms and no punch on the emphasis words.
+SIN_ZOOMS = bool(CFG.get("sin_zooms"))
+if SIN_ZOOMS:
+    ZS = None
 zs_cur = ZS.get("de", 1.0) if ZS else None
 for si, sh in enumerate(shots):
     cam = "A" if si % 2 == 0 else "B"
@@ -281,7 +289,7 @@ for si, sh in enumerate(shots):
                     "tight": {"kind": "static", "value": 1.15}}[kind]
         else:  # jump cuts inside one shot: alternate framing to hide the jump
             zoom = {"kind": "static", "value": 1.0 if ci % 2 == 0 else 1.15}
-        if CFG.get("zoom_fijo"):  # testimonials: one fixed framing, like the user's (no punch, no slow zooms)
+        if CFG.get("zoom_fijo") or SIN_ZOOMS:  # testimonials: one fixed framing, like the user's (no punch, no slow zooms)
             zoom = {"kind": "static", "value": 1.0}
         if ZS:
             lo, hi = ZS.get("de", 1.0), ZS.get("a", 1.12)
@@ -289,7 +297,7 @@ for si, sh in enumerate(shots):
             z_end = round(min(hi, max(lo, zs_cur + sgn * ZS.get("vel", 0.03) * nfrm / FPS)), 4)
             zoom = {"kind": "kf", "from": zs_cur, "to": z_end}
             zs_cur = z_end
-        if SINGLE_CAM and cam == "B":
+        if SINGLE_CAM and cam == "B" and not SIN_ZOOMS:
             zoom = {k: (round(v * CLOSE_UP, 3) if k in ("from", "to", "value") else v) for k, v in zoom.items()}
         timeline.append({
             "shot": si, "cam": "A" if SINGLE_CAM else cam, "t_start_us": t0, "t_dur_us": t1 - t0,
@@ -679,7 +687,8 @@ for i in sorted(HL, key=lambda j: (bare(words_tl[j][0]) not in FORCE_HL, -score[
           and all(not (x["t"] - 0.3 <= t <= x["t"] + x["dur"] + 0.3) for x in broll_plan))  # a zoom under b-roll is invisible
     if ok:
         EMPH.append(i)
-        c["zoom"]["punch_at"] = round(lt, 3)
+        if not SIN_ZOOMS:  # "sin_zooms": the keyword is still big (and keeps its woosh), the camera does not punch in
+            c["zoom"]["punch_at"] = round(lt, 3)
         e_name, e_vol = EMPH_SFX[(len(EMPH) - 1) % len(EMPH_SFX)]
         sfx_plan.append(sfx_item(e_name, t, e_vol, "golpe"))
     if len(EMPH) >= n_emph:
@@ -779,7 +788,10 @@ for i, wd in enumerate(words_tl):
         starts_sentence = wd[0][:1] in "¿¡" or (wd[0][:1].isupper() and bare(wd[0]) not in PROPER and not is_name_pair)
         # a camera change that removes no time (same sentence) is not a reason to break the line: the user
         # re-joined "Te | digo que dejes", "Y | tu facturación", "El | dinero compra" by hand (Reel 5 / Video 10)
-        new_clip = wd[3] != prev[3] and not timeline[wd[3]]["contiguous"]
+        # config "subs_sobre_cortes" (25-11-2026, testimonio de Persona): when the cuts only take out pauses and "eh"
+        # inside a sentence, a line may run across them ("de | una crisis", "pude | pasar", "hoy | estoy acá" were
+        # left alone on screen); punctuation and real pauses still break it
+        new_clip = wd[3] != prev[3] and not timeline[wd[3]]["contiguous"] and not CFG.get("subs_sobre_cortes")
         hard = PUNCT_END.search(prev[0]) or new_clip or wd[1] - prev[2] > 0.35 or starts_sentence
         if hard and len(curc) == 1 and len(bare(prev[0])) <= 3 and not PUNCT_END.search(prev[0]) and not new_clip \
                 and not starts_sentence:
@@ -881,7 +893,14 @@ def lufs_of_file(path, ss=None, t=None):
 # clock (camera A), so B's audio is shifted onto it: voice(t) = camB(t + offset_b).
 VOICE_SRC = CFG.get("voz_camara", CFG["camara_mic"])
 VOICE_FROM_B = not SINGLE_CAM and VOICE_SRC == CFG["camara_b"]
-VOICE_WAV = os.path.join(SRC_DIR, os.path.splitext(VOICE_SRC)[0]
+# config "carpeta_voz": where the processed voice goes (default: next to the clip). "1112" (12-11-2026): the clip was
+# on his Desktop, so the voice files go to the work folder instead of filling the Desktop.
+VOICE_DIR = CFG.get("carpeta_voz") or SRC_DIR
+if not os.path.isabs(VOICE_DIR):  # always absolute: CapCut does not find a relative path ("1112", 12-11-2026)
+    VOICE_DIR = os.path.join(os.path.abspath(WORK), VOICE_DIR)
+VOICE_DIR = os.path.abspath(VOICE_DIR)
+os.makedirs(VOICE_DIR, exist_ok=True)
+VOICE_WAV = os.path.join(VOICE_DIR, os.path.splitext(VOICE_SRC)[0]
                          + (f"_en_{os.path.splitext(CFG['camara_mic'])[0]}" if VOICE_FROM_B else "") + "_voz.wav")
 if not os.path.exists(VOICE_WAV):
     pre, shift = [], ""
@@ -923,6 +942,35 @@ if _ok:
             c["voice_vol"] = round(min(10 ** ((_med - l) / 20), 3.16), 3)
             print(f"voz: toma en {c['t_start_us'] / 1e6:.2f}s a {l:.1f} LUFS (mediana {_med:.1f}) -> volumen x{c['voice_vol']}")
 
+# The single-pass loudnorm can fall short: "1111" (IMG_5648, 11-11-2026) came out at -17.7 LUFS where the approved
+# reels sat at -15, and the user raised the voice x1.72 (+4.7 dB, ~-13 LUFS) by hand. Lift the voice INSIDE a new file
+# (gain + limiter at -2 dBFS = ~-1 dBTP; the clip stays at 1.0, rule of 26-10) up to config "voz_lufs" (default -13; null = off).
+VOZ_LUFS = CFG.get("voz_lufs", -13.0)
+if VOZ_LUFS is not None and voice_lufs < VOZ_LUFS - 1.0:
+    _src, _gain = VOICE_WAV, VOZ_LUFS - voice_lufs
+    # new path so CapCut does not reuse its cache of the old file, but the same "<clip>_voz.wav" name: revisar_sync,
+    # restos_en_cortes, check_sync, retocar_proyecto and aprender_cambios find the voice by that suffix
+    _dir = os.path.join(os.path.dirname(VOICE_WAV), f"voz_{round(-VOZ_LUFS)}lufs")
+    os.makedirs(_dir, exist_ok=True)
+    _lifted = os.path.join(_dir, os.path.basename(VOICE_WAV))
+    print(f"voz: {voice_lufs:.1f} LUFS en el corte, se sube dentro del archivo con limitador ({_lifted})")
+    for _pasada in range(2):  # the limiter eats ~1 dB of the gain on the peaks: a second pass adds what is missing
+        subprocess.run([FFMPEG, "-v", "error", "-y", "-i", _src, "-af",
+                        f"volume={_gain:.2f}dB,alimiter=limit=0.794:attack=5:release=50:level=false",
+                        "-c:a", "pcm_s16le", _lifted], check=True)
+        _pv = np.frombuffer(subprocess.run([FFMPEG, "-v", "error", "-i", _lifted, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
+                                           capture_output=True).stdout, dtype=np.int16)
+        with wave.open(tmpw, "wb") as w:  # the same kept stretches, measured again on the lifted file
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+            w.writeframes(np.concatenate([_pv[int(c["src4225_start"] * SR): int((c["src4225_start"] + c["t_dur_us"] / 1e6) * SR)]
+                                          for c in timeline]).tobytes())
+        _got = lufs_of_file(tmpw)
+        print(f"voz: +{_gain:.1f} dB -> {_got:.1f} LUFS")
+        if _got >= VOZ_LUFS - 0.3:
+            break
+        _gain += VOZ_LUFS - _got
+    VOICE_WAV, voice_lufs = _lifted, _got
+
 # music. Default "final": the song is back-timed so its real ending lands on the last frame of the video
 # (a natural ending instead of a fade). "subida": its biggest build lands on config["musica_subida_en"].
 total_s = TOTAL_US / 1e6
@@ -948,7 +996,8 @@ if MUSIC and os.path.exists(MUSIC):
 
 plan = {
     "fps": FPS, "total_us": TOTAL_US, "cam_A": CAM_MIC, "cam_B": CAM_B, "music": MUSIC, "music_duration": mdur,
-    "timeline": timeline, "subtitles": chunks, "emphasis": emphasis, "sfx": sfx_plan,
+    # config "sin_subtitulos" (25-11-2026, testimonio IMG_5355): the clip already has its own subtitles burned in
+    "timeline": timeline, "subtitles": [] if CFG.get("sin_subtitulos") else chunks, "emphasis": emphasis, "sfx": sfx_plan,
     "voice": {"path": VOICE_WAV, "measured_lufs": voice_lufs, "volume": voice_vol, "shift_ms": voice_shift_ms},
     "music_segments": music_segs, "music_offset": music_offset, "music_mode": music_mode,
     "music_fade_out_us": int(CFG["musica_fade_s"] * 1e6) if "musica_fade_s" in CFG
@@ -956,7 +1005,13 @@ plan = {
     "broll": broll_plan, "cierre": CIERRE, "logo": LOGO,
     # look of the format (testimonials copy canvas, framing and grading from one of the user's projects)
     "lienzo_de": CFG.get("lienzo_de"), "escala_base": CFG.get("escala_base", 1.0), "color_de": CFG.get("color_de"),
+    # 11-11-2026 ("1111"): "sin_color" never reached the plan (had to be patched by hand), and the framing he gives the
+    # clip in his own project (he straightened IMG_5648 by 4.7°) is kept on every cut: config "rotacion" + "escala_base"
+    "sin_color": CFG.get("sin_color", False), "rotacion": CFG.get("rotacion", 0.0),
     "estilo_subs": CFG.get("estilo_subs"),
+    # config "sombra_subtitulos" ({"alpha", "smoothing", "distance"}) never reached build_draft (25-11-2026): a light
+    # shirt (testimonio 1125.mov, beige) needs a darker shadow than the soft default for white subtitles to read
+    "sombra_subtitulos": CFG.get("sombra_subtitulos"),
     "titulo": title, "color_resaltado": HL_COLOR,
     "momentos_enfasis": [{"t": round(words_tl[i][1], 2), "palabra": words_tl[i][0]} for i in sorted(EMPH, key=lambda j: words_tl[j][1])],
 }

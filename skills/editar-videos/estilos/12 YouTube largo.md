@@ -22,7 +22,9 @@
 - **Subtítulos abajo, chicos,** en y −0,62: que no dominen. Espacio simple y letter spacing −0,05.
 - **Énfasis sin acercamiento:** pantallas negras y blancas intercaladas, con la frase apilada en diagonal en Montserrat Bold 11 (los textos del formato 09).
 - **Capítulos:** pantalla negra con "PUNTO N" + el título en Montserrat Bold, en la frase donde anuncia cada punto.
-- **Música por bloques, muy baja** (volumen ~0,14, unos 17 dB bajo la voz), con licencia libre. La que sale se apaga en la pantalla del capítulo.
+- **Música por bloques, muy baja** (volumen ~0,14, unos 17 dB bajo la voz). La que sale se apaga en la pantalla del capítulo.
+- **Toda la música libre y SIN crédito, gancho incluido** (por ejemplo Mixkit), sin repetir canciones entre videos del canal. Nada de CC BY, que obliga a poner el crédito en la descripción. Detalle en [reglas-base.md](../references/reglas-base.md), "Sonido y música".
+- **Niveles de una mezcla aprobada:** gancho ≈ −22 LUFS (8 dB bajo la voz, con keyframes), primer bloque ≈ −24, bloques de explicación más bajos (−29 a −34). Donde la persona explica con una pizarra, sin música.
 - Menos es más: de cinco ideas propuestas, el aprobado se quedó con capítulos y música por bloques (sin tomas de apoyo ni imágenes).
 
 ## Voz

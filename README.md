@@ -1,6 +1,6 @@
 # Editar videos con IA (kit del curso)
 
-Una skill para **Claude Code** que edita tus videos en **CapCut** por ti, con 15 formatos probados en videos reales: reels hablando a cámara, historias de Instagram, trailers y resúmenes de evento, anuncios, testimonios, video web, YouTube largo y más.
+Una skill para **Claude Code** que edita tus videos en **CapCut** por ti, con 21 formatos probados en videos reales: reels hablando a cámara (con subtítulos, imágenes, palabras cinéticas o collage), historias de Instagram, trailers y resúmenes de evento, anuncios y VSL para un evento online, testimonios, video web, YouTube largo, vlog por días y más.
 
 Si nunca has editado, también te acompaña desde antes de grabar: revisa tu idea y tu guion, saca de los videos que te gustan cómo se tiene que ver el tuyo, lo adapta a tu marca y te dice cómo grabar. Después arma el proyecto de CapCut completo, te manda una vista previa y aplica tus correcciones. Con cada video que apruebas, aprende tu estilo.
 
@@ -31,7 +31,7 @@ La guía completa, en palabras simples, está en [LEEME.md](LEEME.md).
 ## Qué hay aquí
 | Carpeta | Qué es |
 |---|---|
-| `skills/editar-videos/` | La skill: el modo desde cero, el modo editar, las reglas base y los 15 formatos (`estilos/`) |
+| `skills/editar-videos/` | La skill: el modo desde cero, el modo editar, las reglas base y los 21 formatos (`estilos/`) |
 | `Ediciones/herramientas/` | Los scripts que arman, revisan y corrigen los proyectos de CapCut (Python + ffmpeg + faster-whisper) |
 | `Ediciones/modelos/` | Scripts modelo y configs de ejemplo para adaptar a cada video |
 | `Ediciones/estilo/` | Datos que leen las herramientas: color, ritmos, catálogo de efectos de CapCut, fuentes |
@@ -43,7 +43,8 @@ La guía completa, en palabras simples, está en [LEEME.md](LEEME.md).
 **Mac:** las herramientas se probaron en Windows con CapCut 9.6. En Mac usan las rutas de CapCut para Mac (`~/Movies/CapCut/User Data`). La primera vez, Claude revisa que tu versión de CapCut guarde los proyectos en un formato que las herramientas puedan leer.
 
 ## Lo que no trae
-- Música, efectos de sonido ni LUTs: usa los tuyos, con licencia.
+- Música, efectos de sonido ni LUTs: usa los tuyos, con licencia. Para YouTube, Claude te propone música libre que no pide crédito.
+- Programas de terceros grandes, como Gyroflow (para estabilizar las tomas del vlog): el formato que lo usa te dice de dónde bajarlo gratis.
 - Créditos de IA: si un formato usa IA (Higgsfield), necesitas tu cuenta, y Claude te dice cuánto cuesta cada creación y espera tu sí.
 - Material de clientes: los proyectos molde llevan textos de relleno y rutas de ejemplo.
 

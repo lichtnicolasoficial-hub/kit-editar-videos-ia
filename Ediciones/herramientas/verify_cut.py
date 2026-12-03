@@ -20,7 +20,10 @@ cut_path = sys.argv[3].replace(".json", ".wav")
 with wave.open(cut_path, "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(cut.tobytes())
 
-model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+# 16-11-2026: en la GPU (RTX 3050) con whisper_gpu.modelo(), que vuelve solo al procesador si falla; antes iba siempre
+# a "cpu"/int8 y era lo más lento de procesar.sh (anuncios 17-22)
+from whisper_gpu import modelo
+model = modelo("large-v3-turbo")
 segs, _ = model.transcribe(
     cut_path, language="es", word_timestamps=True, beam_size=5, condition_on_previous_text=False,
     initial_prompt="Eh... bueno, o sea, no, no, este... la, la gente. Así que, así que no. Transcripción literal con repeticiones.",

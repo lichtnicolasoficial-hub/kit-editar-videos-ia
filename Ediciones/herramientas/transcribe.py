@@ -6,7 +6,7 @@ its own. Transcribing the whole take at once let Whisper merge restarts ("Esta e
 """
 import json, sys, time, wave
 import numpy as np
-from faster_whisper import WhisperModel
+from whisper_gpu import modelo
 
 src, dst = sys.argv[1], sys.argv[2]
 model_name = sys.argv[3] if len(sys.argv) > 3 else "large-v3-turbo"
@@ -46,7 +46,7 @@ for c0, c1 in chunks:
         final.append(isl)
 
 t0 = time.time()
-model = WhisperModel(model_name, device="cpu", compute_type="int8")
+model = modelo(model_name)          # GPU si se puede (12-11-2026: 2,4 min en vez de ~1 h), si no el procesador
 print(f"model loaded in {time.time()-t0:.0f}s | {len(final)} tramos de voz", flush=True)
 out = []
 for s0, s1 in final:

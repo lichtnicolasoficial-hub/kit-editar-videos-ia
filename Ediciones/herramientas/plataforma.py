@@ -99,6 +99,18 @@ def _fuente():
 
 FUENTE = _fuente()
 FUENTE_FFMPEG = FUENTE.replace(":", "\\:")  # drawtext pide escapar los ":" (C\:/Windows/...)
+
+
+def fuente_emoji(tam):
+    """Fuente de emojis en color para la vista previa (Windows: Segoe UI Emoji). En Mac la de Apple solo abre en
+    tamaños fijos: devuelve None y la vista previa usa la letra del texto (el emoji se ve como un cuadrito)."""
+    if not WINDOWS:
+        return None
+    from PIL import ImageFont
+    try:
+        return ImageFont.truetype("C:/Windows/Fonts/seguiemj.ttf", tam)
+    except OSError:
+        return None
 CUDA = WINDOWS and shutil.which("nvidia-smi") is not None
 WHISPER = ("cuda", "float16") if CUDA else ("cpu", "int8")
 

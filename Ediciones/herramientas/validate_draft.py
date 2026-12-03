@@ -45,6 +45,18 @@ holes = [b["target_timerange"]["start"] for a, b in zip(video, video[1:])
          if a["target_timerange"]["start"] + a["target_timerange"]["duration"] != b["target_timerange"]["start"]]
 end = video[-1]["target_timerange"]["start"] + video[-1]["target_timerange"]["duration"] if video else 0
 print(f"materiales: {len(mats)} | ids duplicados: {dups} | huecos en video: {holes[:5]} | fin video {end} vs duracion {d['duration']}")
+# 03-12-2026 (reel promo del Vlog 1): CapCut ABRE la copia de Timelines\<main_timeline_id>\. Un script que escribió solo
+# la de arriba hizo que el proyecto abriera sin el color, los velos ni el cierre; este control lo habría visto.
+_pj = os.path.join(F, "Timelines", "project.json")
+if os.path.isfile(_pj):
+    _tl = json.load(open(_pj, encoding="utf-8"))["main_timeline_id"]
+    _copia = os.path.join(F, "Timelines", _tl, "draft_content.json")
+    if d.get("id") != _tl:
+        errs.append(f"draft_content.id ({d.get('id')}) distinto de main_timeline_id ({_tl}): no abre")
+    if not os.path.isfile(_copia):
+        errs.append(f"falta la copia que abre CapCut: Timelines\\{_tl}\\draft_content.json")
+    elif json.load(open(_copia, encoding="utf-8")) != d:
+        errs.append(f"la copia que abre CapCut (Timelines\\{_tl}\\draft_content.json) es DISTINTA de draft_content.json")
 print("ERRORES:", errs[:20] if errs else "ninguno")
 
 root = json.load(open(os.path.join(D, "root_meta_info.json"), encoding="utf-8"))

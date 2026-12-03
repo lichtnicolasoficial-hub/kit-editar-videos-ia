@@ -34,7 +34,9 @@ os.makedirs(tmp, exist_ok=True)
 FONT = __import__("plataforma").FUENTE_FFMPEG
 for i, (a, b) in enumerate(shots):
     o = os.path.join(tmp, f"{i:03d}.jpg")
-    subprocess.run([FF, "-v", "error", "-y", "-ss", f"{(a + b) / 2:.2f}", "-i", src, "-frames:v", "1", "-vf",
+    # 14-11-2026: el cuadro del medio de un último plano muy corto caía después del final (ffmpeg no escribía nada)
+    ss = max(0.0, min((a + b) / 2, dur - 0.3))
+    subprocess.run([FF, "-v", "error", "-y", "-ss", f"{ss:.2f}", "-i", src, "-frames:v", "1", "-vf",
                     f"scale=-2:240,drawtext=fontfile='{FONT}':text='{a:.1f}':x=3:y=3:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.6",
                     o], check=True)
     tiles.append(o)

@@ -11,6 +11,7 @@ spec.json:
                    "zoom": [2.0, 0.52, 0.55]} ],           (optional: scale, centre u, v as fractions of the frame)
   "huecos":     [ {"t": 12.8, "tomas": [["CAM2-5933", 117.5, null]], "zoom": null} ],  (t = any time inside the hole;
                   optional "hasta": s, when the hole runs on into a black screen that must stay;
+                  optional "desde": s, to leave the start of the hole empty;
                   optional "como": {"clip": "C6275", "t": 0.0}, his shot to clone instead of a speed-1 one, e.g. to keep
                   the slow motion of the shots around the hole)
   "rangos":     [ {"desde": 96.7, "hasta": 101.9333, "tomas": [["IMG_4838", 1.8, 7], ...]} ]  (all shots between two
@@ -144,6 +145,8 @@ for h in spec.get("huecos", []):
     b = min(st(x) for x in ss if st(x) >= tu)
     if "hasta" in h:  # a hole that runs into a black screen (a gap too): fill only up to here
         b = min(b, grid(h["hasta"] * 1e6))
+    if "desde" in h:  # 16-11-2026: fill only from here (the start of the hole stays empty, e.g. a shot still missing)
+        a = max(a, grid(h["desde"] * 1e6))
     assert b - a > 100000, f"no hay hueco en {h['t']}"
     base = base_hueco
     if "como" in h:  # his shot to clone (speed, grade, mute) instead of a speed-1 one

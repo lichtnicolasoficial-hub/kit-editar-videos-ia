@@ -20,7 +20,7 @@ Lo crea el instalador. Si falta, cópialo de [../editor.ejemplo.json](../editor.
 ### Windows
 - Python 3.12: `python --version`. Si falta: `winget install Python.Python.3.12`.
 - ffmpeg 7 o más nuevo: `ffmpeg -version`. Si falta: `winget install Gyan.FFmpeg`, y abrir una terminal nueva para que tome el PATH.
-- Paquetes: `python -m pip install faster-whisper numpy pillow yt-dlp`.
+- Paquetes: `python -m pip install faster-whisper numpy pillow scipy mediapipe yt-dlp`.
 - En editor.json, `"python": "python"`.
 
 ### Mac
@@ -29,7 +29,7 @@ Lo crea el instalador. Si falta, cópialo de [../editor.ejemplo.json](../editor.
 - **Un entorno propio para las herramientas** (el Python de Homebrew no deja instalar paquetes sueltos):
   ```
   python3.12 -m venv ~/Documents/Ediciones/.venv
-  ~/Documents/Ediciones/.venv/bin/python -m pip install faster-whisper numpy pillow yt-dlp
+  ~/Documents/Ediciones/.venv/bin/python -m pip install faster-whisper numpy pillow scipy mediapipe yt-dlp
   ```
 - En editor.json, `"python": "<EDICIONES>/.venv/bin/python"` (lo deja así `instalar.command`). **En Mac todas las herramientas se corren con ese Python**, no con `python` ni con `python3`.
 - La primera vez que una herramienta toque la carpeta Películas (Movies), el Mac puede preguntar si Terminal o Claude pueden acceder a ella: hay que decir que sí.

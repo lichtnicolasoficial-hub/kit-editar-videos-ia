@@ -21,10 +21,6 @@
     "escala": 1.207,
     "y": -0.29,
     "minusculas": true,
-    "entrada": {
-      "nombre": "Entrada deslizante",
-      "dur": 0.2
-    },
     "sin_puntuacion": true,
     "nombres": []
   },

@@ -4,11 +4,11 @@ Usage: python transcribir_tramo.py <wav> <start>-<end> [<start>-<end> ...]   (se
 """
 import sys, wave
 import numpy as np
-from faster_whisper import WhisperModel
+from whisper_gpu import modelo
 
 w = wave.open(sys.argv[1]); sr = w.getframerate()
 x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+model = modelo()
 for span in sys.argv[2:]:
     a, b = map(float, span.split("-"))
     segs, _ = model.transcribe(x[int(a * sr): int(b * sr)], language="es", word_timestamps=True, beam_size=5,

@@ -46,7 +46,9 @@ for line in lines:
         text, rr = "", []
         for k, (t, e) in enumerate(runs):
             t = t.replace(" / ", "\n").replace("/ ", "\n").replace(" /", "\n")
-            if k and not text.endswith(("\n", " ")) and not t.startswith(" "):
+            # 01-12-2026 (1201 IMG_0673): "**nunca** nos" salia "nuncanos": el espacio del comienzo del run se borraba
+            # con el strip de abajo y no se ponia otro. Entre runs siempre va un espacio (salvo un salto de linea)
+            if k and not text.endswith(("\n", " ")) and not t.lstrip(" ").startswith("\n"):
                 text += " "
             t = t.strip(" ") if not hook else t
             a = len(text)

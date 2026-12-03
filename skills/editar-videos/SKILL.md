@@ -1,6 +1,6 @@
 ---
 name: editar-videos
-description: Edita videos en CapCut (Windows o Mac) con 15 formatos probados y acompaña desde cero a quien nunca ha editado. Con principiantes hace preguntas sencillas, define su marca, sus subtítulos y su música, analiza su guion y los videos de referencia que le gustan, y le dice cómo grabar; después arma el proyecto de CapCut completo, manda una vista previa y aplica las correcciones. Formatos: reels hablando a cámara (2 cámaras, imágenes sobre el rostro, subtítulos mixtos, orgánico con subtítulos a los lados), historias de Instagram, trailers y resúmenes de evento, anuncios pagados, testimonios, video web de servicios, serie diaria con voz en off, YouTube largo, clip para carrusel y cortometraje con IA. La primera vez configura el computador. Úsala SIEMPRE que alguien quiera empezar a hacer reels o videos para redes, diga que es su primer video o que no sabe editar, tenga un guion o una idea para revisar antes de grabar, quiera que su video se vea como el de otra persona, pregunte qué subtítulos, música o letra usar, pase un video o una carpeta para editar, pida un reel, anuncio, historia, trailer o resumen, corrija un video o un proyecto de CapCut, o diga "ok", "quedó bien" o "aprobado" sobre un video, aunque no nombre la skill. También con "/editar-videos".
+description: Edita videos en CapCut (Windows o Mac) con 21 formatos probados y acompaña desde cero a quien nunca ha editado. Con principiantes hace preguntas sencillas, define su marca, sus subtítulos y su música, analiza su guion y los videos de referencia que le gustan, y le dice cómo grabar; después arma el proyecto de CapCut completo, manda una vista previa y aplica las correcciones. Formatos: reels hablando a cámara (2 cámaras, imágenes sobre el rostro, subtítulos mixtos, orgánico con subtítulos a los lados, palabras cinéticas, collage de ideas), lista sobre tomas, historias de Instagram, trailers y resúmenes de evento, anuncios pagados, anuncios y VSL de un evento online, testimonios, video web de servicios, serie diaria con voz en off, YouTube largo, vlog por días, clip para carrusel y cortometraje con IA. La primera vez configura el computador. Úsala SIEMPRE que alguien quiera empezar a hacer reels o videos para redes, diga que es su primer video o que no sabe editar, tenga un guion o una idea para revisar antes de grabar, quiera que su video se vea como el de otra persona, pregunte qué subtítulos, música o letra usar, pase un video o una carpeta para editar, pida un reel, anuncio, historia, trailer o resumen, corrija un video o un proyecto de CapCut, o diga "ok", "quedó bien" o "aprobado" sobre un video, aunque no nombre la skill. También con "/editar-videos".
 ---
 
 # Editar videos con IA (CapCut)
@@ -66,8 +66,8 @@ Si la referencia no se parece a ninguno: "Formato nuevo" (sección 5).
 ### Paso 0 · El formato (antes de abrir archivos o transcribir)
 - **Si la carpeta del video trae `ficha.md`** (la hizo el modo desde cero): el formato y lo que hay que pedir salen de la ficha y del `perfil.md` de su marca, en la carpeta de arriba. No se vuelve a preguntar; solo se pide lo que falte. **La receta de sus referencias gana sobre los gustos por defecto,** y las reglas de calidad se mantienen.
 - **Si no hay ficha, pregunta el formato con AskUserQuestion** en dos pasos (la herramienta acepta máximo 4 opciones). Grupos y estilos en [estilos/00 Catalogo.md](estilos/00%20Catalogo.md):
-  - **Pregunta 1, "¿Qué tipo de video vas a editar?":** "Reel hablando a cámara" (01, 02, 03, 10), "Video de un evento" (06, 07, 08, 15), "Marca, anuncio o web" (04, 05, 11, 13), "Largo o especial" (09, 12, 14). La opción "Other" que agrega la herramienta es **su propio formato**.
-  - **Pregunta 2:** los estilos de ese grupo, cada uno con su línea "Cómo se ve" del catálogo. Si la persona tiene formatos propios en `mis-formatos\`, van también aquí.
+  - **Pregunta 1, "¿Qué tipo de video vas a editar?":** "Reel hablando a cámara" (01, 02, 03, 10, 16, 19, 20), "Video de un evento" (06, 07, 08, 15), "Marca, anuncio o web" (17, 04, 05, 11, 13, 18), "Largo o especial" (09, 12, 14, 21). La opción "Other" que agrega la herramienta es **su propio formato**.
+  - **Pregunta 2:** los estilos de ese grupo, cada uno con su línea "Cómo se ve" del catálogo. Caben 4: los que no entran se nombran en la descripción de "Other" (el catálogo dice cuáles). Si la persona tiene formatos propios en `mis-formatos\`, van también aquí.
   - **Si ya lo nombró** ("hazlo con imágenes sobre el rostro"), igual se pregunta, en un solo paso: ese formato de primero con "(Recomendado)" y los otros de su grupo.
 - **Lee el archivo del formato elegido** (`estilos\NN ….md`) y pide en UN solo mensaje lo de "Pedir al empezar" que falte. Lo que ya dio no se vuelve a pedir.
 - **Anota el formato** en el `config.json` de la carpeta de trabajo: `"formato": "03"`.
@@ -77,7 +77,7 @@ No se pregunta el formato en correcciones ni cuando dice "ok".
 ### Formato nuevo (opción "Other", o una referencia que no se parece a ninguno)
 1. Pide la referencia (un video suyo o de alguien) y qué le gusta de ella.
 2. Analízala como en [references/desde-cero/analizar-referencia.md](references/desde-cero/analizar-referencia.md) (`analizar_trailer.py`, cuadros) y con `volcar_proyecto.py` si es un proyecto suyo de CapCut.
-3. Escribe la ficha en `mis-formatos\NN <nombre>.md` desde [estilos/_plantilla formato nuevo.md](estilos/_plantilla%20formato%20nuevo.md), empezando en 16. Va en `mis-formatos\` y no en `estilos\` porque `estilos\` se reemplaza cuando llega un kit nuevo.
+3. Escribe la ficha en `mis-formatos\NN <nombre>.md` desde [estilos/_plantilla formato nuevo.md](estilos/_plantilla%20formato%20nuevo.md), empezando en 50 (del 01 al 49 son los del kit). Va en `mis-formatos\` y no en `estilos\` porque `estilos\` se reemplaza cuando llega un kit nuevo. Si la persona ya tenía formatos propios con números del 16 al 21, siguen valiendo: al nombrarlos, di "tu formato" para no confundirlos con los del kit.
 4. Edita con las reglas base. Con su OK, la ficha pasa a "aprobado".
 
 ### Flujo de cada video
@@ -85,16 +85,19 @@ No se pregunta el formato en correcciones ni cuando dice "ok".
 2. **Transcribir:** wav mono a **16 kHz** → `transcribe.py` (o `preparar_clips.py` para varios clips). A 48 kHz Whisper devuelve basura.
 3. **Paper edit:** `config.json` con `formato`, `keep` = la **última toma buena** de cada frase, `correcciones_texto` (nombres propios, cifras) y `exclusiones.json` en los mínimos de energía.
 4. **Plan:** `plan_edit.py <workdir>` + lo propio del formato (subtítulos especiales, imágenes, collage, efectos, cierre). En videos de evento con música, primero la partitura de planos y música (formato 08).
-5. **Vista previa** con la herramienta del formato. **Mira tú los cuadros** antes de mandarla: subtítulos sobre la cara, textos fuera de la pantalla, tomas movidas.
+5. **Vista previa** con la herramienta del formato, o armando afuera (`build_draft.py … --fuera <carpeta>`, sirve con CapCut abierto) + `vista_previa_capcut.py`. Una sola vista previa por video, al final: las revisiones sin imagen van antes, sobre el draft. **Mira tú los cuadros** antes de mandarla: subtítulos sobre la cara o fuera de la zona segura de Instagram, textos fuera de la pantalla, tomas movidas.
 6. **Construir** con CapCut cerrado: `build_draft.py <plan.json> "<nombre>"` → `validate_draft.py "<nombre>"` (ERRORES: ninguno) → `revisar_sync.py` y `restos_en_cortes.py` (ni sílabas cortadas ni restos de otra toma).
+   - **Si la persona creó el proyecto y puso el clip** ("en la línea de tiempo que tengo abierta…"), se escribe DENTRO de ese proyecto, con respaldo y conservando lo que le hizo al clip (giro, escala). Ver [references/reglas-base.md](references/reglas-base.md), "CapCut y archivos".
 7. **Entregar:** el mp4 de vista previa en 1080p por el chat, también con audio Opus (`*_opus.mp4`), porque algunos reproductores no suenan el AAC. Luego una tabla corta (proyecto, formato, duración, qué lleva) y las dudas concretas. Termina con lo que sigue: "Ábrelo en CapCut: si te gusta, exporta; si no, dime qué cambio".
 
 Las herramientas están en `<EDICIONES>\herramientas\`, y cada una dice para qué sirve en la primera línea. Mapa completo y formato del proyecto de CapCut: [references/herramientas-y-capcut.md](references/herramientas-y-capcut.md).
 
+**Lanzamiento o tráiler tipo Apple** (un producto, una app, un programa): referencias reales primero, una muestra corta, toma continua con transiciones motivadas y cada cambio en un golpe. Guía: [references/lanzamiento-tipo-apple.md](references/lanzamiento-tipo-apple.md).
+
 ## 6 · Correcciones
 - **Si corrige por chat un video que no ha tocado en CapCut:** aplica los cambios y crea la siguiente versión ("<nombre> v2").
 - **Si ya lo está editando en CapCut, su proyecto es el original.** Cada cambio va **dentro de ese proyecto**, con respaldo completo (`copiar_proyecto.actualizar`; para tomas, `tomas_en_proyecto.py`), tocando solo lo pedido y comprobando contra el respaldo que todo lo demás quedó idéntico. **Nunca lo reconstruyas con `build_draft`:** se pierde lo que hizo a mano.
-- **Antes de cada ronda, mira qué cambió** con `aprender_cambios.py` o `volcar_proyecto.py`: tomas quitadas, negros nuevos, volúmenes, canciones. Sus ajustes no se pisan, y los huecos que deja son lugares para algo nuevo.
+- **Antes de cada ronda, mira qué cambió** con `aprender_cambios.py`, `volcar_proyecto.py` o `comparar_proyectos.py <lo que entregaste> "<proyecto>"`: tomas quitadas, negros nuevos, encuadre, logos, volúmenes, canciones, textos, colores. Sus ajustes no se pisan, y los huecos que deja son lugares para algo nuevo.
 - **Una idea nueva se muestra primero** en vista previa sobre una copia (`vista_previa_capcut.py`) y se escribe cuando dice "aplícalo".
 
 ## 7 · Cuando dan el OK
@@ -126,9 +129,9 @@ Detalle y porqués en [references/reglas-base.md](references/reglas-base.md). L�
 7. **Sus proyectos se respetan:** un video nuevo es un proyecto nuevo; uno que ya tocó se cambia por dentro y con respaldo (sección 6).
 8. **Borrar es mandar a la Papelera** (`borrar_proyectos.py`, en Windows y en Mac), nunca borrar para siempre.
 9. **Lo que cuesta dinero necesita un sí por cada creación** (Higgsfield, ElevenLabs), con el costo cotizado antes: [references/ia-en-videos.md](references/ia-en-videos.md).
-10. **Música:** la elige y la consigue la persona. No descargues música con derechos; recomienda solo música libre con licencia verificada, y en anuncios pagados, solo esa.
+10. **Música:** la elige y la consigue la persona. No descargues música con derechos; recomienda solo música libre con licencia verificada, y en anuncios pagados, solo esa. **En YouTube, siempre música libre que no pida crédito** (por ejemplo Mixkit).
 
-**Gustos por defecto:** se usan cuando el formato o la referencia no dicen otra cosa. Subtítulos blancos sin resaltar en color y con sombra suave; sin títulos sobreimpresos; sin efectos de texto llamativos; sin tomas de stock en los videos a cámara; efectos de sonido sutiles y reales; volumen de la música con keyframes en un solo segmento por canción.
+**Gustos por defecto:** se usan cuando el formato o la referencia no dicen otra cosa. Subtítulos blancos sin resaltar en color, con sombra suave y sin animación de entrada; textos dentro de la zona segura de Instagram; sin títulos sobreimpresos; sin efectos de texto llamativos; sin tomas de stock en los videos a cámara; efectos de sonido sutiles y reales; volumen de la música con keyframes en un solo segmento por canción.
 
 ## Dónde está todo
 Las rutas de cada persona están en [editor.json](editor.json). En esta skill, `<EDICIONES>` es su carpeta `"ediciones"`.

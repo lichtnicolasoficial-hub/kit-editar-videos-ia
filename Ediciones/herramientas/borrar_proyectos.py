@@ -6,9 +6,18 @@ The index root_meta_info.json is backed up first. Only exact folder names are to
 import json, os, shutil, subprocess, sys, time
 
 DRAFTS = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Projects", "com.lveditor.draft")
-if "CapCut.exe" in __import__("plataforma").tasklist_capcut( capture_output=True, text=True).stdout:
+# errors="replace": tasklist responde en la página de códigos de la consola; con python -X utf8 fallaba (11-11-2026)
+if "CapCut.exe" in __import__("plataforma").tasklist_capcut( capture_output=True, text=True,
+                                  errors="replace").stdout:
     sys.exit("CapCut esta abierto: cierralo primero")
 names = sys.argv[1:]
+# 12-11-2026: un nombre vacío mandó a la Papelera TODA la carpeta com.lveditor.draft (os.path.join(DRAFTS, "") es la
+# carpeta misma). Solo se aceptan nombres de una carpeta de proyecto, nunca vacíos, ".", ".." ni rutas.
+malos = [n for n in names if not n.strip() or n.strip() in (".", "..") or any(c in n for c in "/\\:")
+         or os.path.normcase(os.path.abspath(os.path.join(DRAFTS, n))) == os.path.normcase(os.path.abspath(DRAFTS))
+         or os.path.dirname(os.path.abspath(os.path.join(DRAFTS, n))).lower() != os.path.abspath(DRAFTS).lower()]
+if malos or not names:
+    sys.exit(f"nombres no validos, no se toca nada: {malos or 'ninguno'}")
 missing = [n for n in names if not os.path.isdir(os.path.join(DRAFTS, n))]
 if missing:
     sys.exit(f"no existen: {missing}")

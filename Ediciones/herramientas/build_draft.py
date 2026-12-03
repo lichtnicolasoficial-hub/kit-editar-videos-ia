@@ -1,6 +1,9 @@
 """Phase B: write a new CapCut project from plan.json.
 
-Usage: python build_draft.py <plan.json> <project name>
+Usage: python build_draft.py <plan.json> <project name> [--fuera <carpeta>]
+- --fuera (11-11-2026): builds the project folder inside <carpeta> instead of CapCut's list, without registering it,
+  so it can be built while CapCut is open: for vista_previa_capcut.py on its draft_content.json, or to write it into
+  the user's own project afterwards (copiar_proyecto.actualizar, from a small script written for that video).
 - Auxiliary files come from an empty project CapCut itself created (SKELETON).
 - Segment/material shapes are cloned from a finished reel of the same shoot (TEMPLATE), so every field
   CapCut expects is present. Existing projects are only read, never modified.
@@ -11,14 +14,34 @@ DRAFTS = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "
 TEMPLATE, SKELETON = "1004 (2)", "1011 (1)"
 FFMPEG, FFPROBE = shutil.which("ffmpeg"), shutil.which("ffprobe")
 # errors="replace": with CapCut closed, tasklist answers "INFORMACIÓN: ..." in the console code page (not UTF-8)
+FUERA = sys.argv[sys.argv.index("--fuera") + 1] if "--fuera" in sys.argv else None
 tasks = __import__("plataforma").tasklist_capcut( capture_output=True, text=True,
                        errors="replace").stdout
-if "CapCut.exe" in tasks:
+if "CapCut.exe" in tasks and not FUERA:
     sys.exit("CapCut esta abierto: cierralo antes de generar (CapCut reescribe su indice de proyectos al salir).")
 plan = json.load(open(sys.argv[1], encoding="utf-8"))
 NAME = sys.argv[2]
 FPS = plan["fps"]
 NOW_US = int(time.time() * 1e6)
+
+# Source starts on the frame grid (11-11-2026, "1111"): CapCut rounds every source start UP to the next 1/30 s when
+# it saves (10.14 -> 10.167, 45.17 -> 45.20), up to 33 ms later, which can eat the first consonant after a removed
+# pause. Here a clip after a cut starts on the grid frame at or before its start (a hair more pause, never less
+# voice), and a clip that continues the previous one (camera change, no time removed) starts exactly where that one
+# ends, so the voice runs on without repeating or skipping. Voice and picture move together (same mic clock).
+_prev = None
+for c in plan["timeline"]:
+    if "src4225_start" not in c or c.get("path"):
+        _prev = None
+        continue
+    s0 = c["src4225_start"]
+    if _prev is not None and c.get("contiguous") and float(_prev.get("velocidad", 1.0)) == 1.0:
+        s1 = _prev["src4225_start"] + _prev["t_dur_us"] / 1e6
+    else:
+        s1 = int(s0 * FPS + 1e-6) / FPS
+    c["src_start_s"] = round((c["src_start_s"] + s1 - s0) * FPS) / FPS  # camera B keeps its own offset, on the grid
+    c["src4225_start"] = s1
+    _prev = c
 
 
 def uid():
@@ -162,6 +185,8 @@ for c in plan["timeline"]:
                 "extra_material_refs": clone_refs(T_VIDEO_SEG, drop=("loudnesses", "audio_fades") +
                                                   (("effects", "hsl", "color_curves") if GRADE else ())),
                 "track_render_index": 0})
+    if plan.get("rotacion") and not c.get("path"):  # his own framing of the clip (1111: straightened by 4.7°)
+        seg["clip"]["rotation"] = float(plan["rotacion"])
     for m in MAT.get("speeds", []):  # the segment's own speed material carries the same speed
         if m["id"] in seg["extra_material_refs"]:
             m["speed"] = SP
@@ -179,6 +204,12 @@ for c in plan["timeline"]:
             pts = [(0, z["value"]), (at, z["value"]), (min(at + PUNCH_US, last), z["value"] + PUNCH)]
     elif z["kind"] == "punch":
         pts = [(0, z["from"]), (max(1, min(last, int(z["secs"] * 1e6))), z["to"])]
+    elif z["kind"] == "pts":  # 14-11-2026 VSL: free curve [[t_local_s, scale], ...] (smooth eased pushes, no 0.12 s punch)
+        pts, seen = [], set()
+        for t, v in z["pts"]:
+            u = max(0, min(last, int(round(t * 1e6))))
+            if u not in seen:
+                seen.add(u); pts.append((u, v))
     else:  # slow linear zoom over the clip
         pts = [(0, z["from"]), (last, z["to"])]
         if "punch_at" in z:
@@ -335,6 +366,13 @@ if plan.get("imagenes"):
             cat, m = _i[r]
             nm = copy.deepcopy(m)
             nm["id"] = uid()
+            if cat == "material_animations":  # 13-11-2026 logo de los anuncios: "anim_in": ["Aparición progresiva", 0.35]
+                nm["animations"] = []
+                if im.get("anim_in"):
+                    _al = load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "estilo", "animaciones.json"))
+                    an = copy.deepcopy(_al[im["anim_in"][0]])
+                    an["duration"] = int(round(im["anim_in"][1] * 1e6))
+                    nm["animations"] = [an]
             refs.append(add_mat(cat, nm))
         t0, t1 = frames_us(im["t"]), frames_us(im["t"] + im["dur"])  # same grid: each image ends where the next starts
         seg.update({"id": uid(), "material_id": pm["id"], "extra_material_refs": refs, "common_keyframes": [],
@@ -343,6 +381,16 @@ if plan.get("imagenes"):
                     "source_timerange": {"start": 0, "duration": t1 - t0}})
         seg["clip"]["scale"] = {"x": im["escala"], "y": im["escala"]}
         seg["clip"]["transform"] = {"x": im.get("x", 0.0), "y": im["y"]}
+        # keyframes de la imagen: {"scale": [(t_s, valor), ...], "alpha": [...]} (t desde el inicio de la imagen)
+        for prop, pts in (im.get("kfs") or {}).items():
+            kf = copy.deepcopy(T_KF)
+            kf.update({"id": uid(), "property_type": {"scale": "KFTypeScaleX", "alpha": "KFTypeAlpha"}[prop],
+                       "keyframe_list": []})
+            for t_s, val in pts:
+                q = copy.deepcopy(T_KF["keyframe_list"][0])
+                q.update({"id": uid(), "time_offset": min(int(round(t_s * 1e6)), t1 - t0 - 1), "values": [round(val, 5)]})
+                kf["keyframe_list"].append(q)
+            seg["common_keyframes"].append(kf)
         i_track["segments"].append(seg)
 
 # ------------------------------------------------------------------ text
@@ -384,7 +432,7 @@ def run_font(est):
     return {"path": f"{_FX}/{fid}/{f}", "id": fid, "title": title}, size, italic
 
 
-def text_material(text, words, hl=None, color=None, font=None, runs=None, hook=False):
+def text_material(text, words, hl=None, color=None, font=None, runs=None, hook=False, align=None):
     m = copy.deepcopy(T_TEXT_MAT)
     content = json.loads(m["content"])
     soften_shadow(m, content["styles"])
@@ -400,6 +448,9 @@ def text_material(text, words, hl=None, color=None, font=None, runs=None, hook=F
             st = copy.deepcopy(style)
             st.update({"range": [0 if k == 0 else r["a"], runs[k + 1]["a"] if k + 1 < len(runs) else len(text)],
                        "font": {"path": f["path"], "id": f["id"]}, "size": size, "italic": italic, "bold": False})
+            if r.get("color"):   # 14-11-2026: palabra de color dentro de un texto con runs (CTA en violeta de los anuncios)
+                st["useLetterColor"] = True
+                st["fill"] = {"content": {"render_type": "solid", "solid": {"color": hex_rgb(r["color"])}}}
             styles.append(st)
             if f not in used:
                 used.append(f)
@@ -442,10 +493,14 @@ def text_material(text, words, hl=None, color=None, font=None, runs=None, hook=F
                   "fonts": [{"id": uid(), "resource_id": font["id"], "third_resource_id": "", "category_id": "",
                              "category_name": "", "source_platform": 1, "path": font["path"], "effect_id": font["id"],
                              "title": font.get("title", ""), "team_id": "", "file_uri": "", "request_id": ""}]})
+        if not font["id"]:  # 15-11-2026: la fuente "Sistema" de CapCut (SystemFont/en.ttf = Metropolis Medium) no tiene id
+            m.update({"fonts": [], "font_title": "none", "font_source_platform": 0})
     m.update({"id": uid(), "content": json.dumps(content, ensure_ascii=False, separators=(",", ":")),
               "base_content": json.dumps(base, ensure_ascii=False, separators=(",", ":")),
               "recognize_text": text, "recognize_task_id": "", "group_id": GROUP,
               "words": {"start_time": st, "end_time": en, "text": tx}, "current_words": {}})
+    if align is not None:  # 15-11-2026 formato 19: 0 = izquierda, 1 = centro, 2 = derecha (la caja se ubica por su centro)
+        m["alignment"] = align
     return add_mat("texts", m)
 
 
@@ -477,7 +532,7 @@ def keyframes(kfs):
 
 
 def text_segment(track, ti, text, words, start, end, scale, y, n, hl=None, anims=(), anim_dur=None, kfs=None, x=0.0,
-                 font=None, runs=None, hook=False):
+                 font=None, runs=None, hook=False, align=None):
     seg = copy.deepcopy(T_TEXT_SEG)
     refs = clone_refs(T_TEXT_SEG)
     names = [a for a in anims if a and a in ANIM_LIB]
@@ -487,7 +542,7 @@ def text_segment(track, ti, text, words, start, end, scale, y, n, hl=None, anims
         if anim_dur:  # e.g. subtitle entrance shortened to ~6 frames
             for a in anim_mat["animations"]:
                 a["duration"] = min(anim_dur, max(frames_us(end) - frames_us(start) - 1, 1))
-    seg.update({"id": uid(), "material_id": text_material(text, words, hl, plan.get("color_resaltado"), font, runs, hook),
+    seg.update({"id": uid(), "material_id": text_material(text, words, hl, plan.get("color_resaltado"), font, runs, hook, align),
                 "target_timerange": {"start": frames_us(start), "duration": max(frames_us(end) - frames_us(start), round(1e6 / FPS))},
                 "extra_material_refs": refs, "render_index": 14000 + n, "track_render_index": ti})
     seg["clip"]["scale"] = {"x": scale, "y": scale}
@@ -498,10 +553,12 @@ def text_segment(track, ti, text, words, start, end, scale, y, n, hl=None, anims
 
 
 SUB_SCALE, KEY_SCALE, EMPH_MULT = 1.45, 2.4, 1.3
-SUB_Y = 0.0
+SUB_Y = SUB_X = 0.0
 if plan.get("estilo_subs"):  # testimonials: the user's auto-caption size/position (1.207, slightly above centre)
     SUB_SCALE = plan["estilo_subs"].get("escala", SUB_SCALE)
     SUB_Y = plan["estilo_subs"].get("y", SUB_Y)
+    # "x" (15-11-2026, "Raices 5988"): centred under the face when the face is off-centre (he moved them to x 0.2277)
+    SUB_X = plan["estilo_subs"].get("x", SUB_X)
 # Subtitle entrance (estilo_subs "entrada": {"nombre": "Entrada deslizante", "dur": 0.2}): Mooxion's "Apple style",
 # each line rises a little and fades in over ~6 frames; chosen by the user 2026-10-12. Big keywords keep their own.
 SUB_IN = (plan.get("estilo_subs") or {}).get("entrada") or {}
@@ -510,10 +567,11 @@ ti_main = len(draft_tracks) - 1
 for n, ch in enumerate(plan["subtitles"]):
     scale = ch.get("escala") or (KEY_SCALE if ch.get("big") else SUB_SCALE * (EMPH_MULT if ch.get("enf") else 1.0))
     use_in = SUB_IN and not ch.get("big") and not ch.get("anim_in")
-    text_segment(t_main, ti_main, ch["text"], ch["words"], ch["start"], ch["end"], scale, SUB_Y, n, hl=ch.get("hl"),
+    text_segment(t_main, ti_main, ch["text"], ch["words"], ch["start"], ch["end"], scale, ch.get("y", SUB_Y), n,  # "y" propio: palabras clave más grandes (anuncios 12-11-2026)
+                 hl=ch.get("hl"),
                  anims=(SUB_IN["nombre"] if use_in else ch.get("anim_in"),),
                  anim_dur=round(SUB_IN.get("dur", 0.2) * 1e6) if use_in else None,
-                 runs=ch.get("runs"), hook=ch.get("gancho", False))
+                 runs=ch.get("runs"), hook=ch.get("gancho", False), x=ch.get("x", SUB_X))
 if plan.get("titulo"):
     tt = plan["titulo"]
     tr = new_track("text")
@@ -530,7 +588,7 @@ for k, tx in enumerate(plan.get("textos_animados") or []):
     text_segment(tr, draft_tracks.index(tr), tx["text"], [(tx["text"], tx["start"], tx["end"])], tx["start"], tx["end"],
                  tx.get("scale", 1.2), tx.get("y", 0.0), 2000 + k, anims=tuple(tx.get("anims") or (tx.get("anim"),)),
                  anim_dur=round(tx["anim_dur"] * 1e6) if tx.get("anim_dur") else None, kfs=tx.get("kfs"), x=tx.get("x", 0.0),
-                 font=tx.get("fuente"))
+                 font=tx.get("fuente"), runs=tx.get("runs"), align=tx.get("alineacion"))
 for k, e in enumerate(plan["emphasis"]):
     tr = new_track("text")
     text_segment(tr, len(draft_tracks) - 1, e["text"], [(e["text"], e["start"], e["end"])], e["start"], e["end"],
@@ -584,7 +642,9 @@ if voice:
             v_durs[vp] = probe_us(vp)
         mid = audio_material(vp, os.path.basename(vp), v_durs[vp])
         audio_segment(a_voice, mid, c["t_start_us"], c["t_dur_us"], round(c["src4225_start"] * 1e6),
-                      c.get("voice_vol", voice["volume"]))
+                      c.get("voice_vol", voice["volume"]),
+                      # 12-11: empalme en medio de una frase (quitar la fecha de los anuncios): fundido corto de la voz
+                      fade_in=c.get("voz_fade_in_us", 0), fade_out=c.get("voz_fade_out_us", 0))
 
 # music, stepped volume like the user's edits; back-timed songs only need a short fade (they end on their own)
 segs = plan.get("music_segments") or []
@@ -619,6 +679,10 @@ for s in sorted(plan["sfx"], key=lambda s: s["land"]):
         tmat = next((m for m in ex["materials"]["audios"] if m.get("name") == s["name"]), None)
     if tmat is None:  # a local file the template never used: shape it like the local cymbal
         tmat = dict(copy.deepcopy(T_LOCAL_SFX), name=s["name"], path=s["path"].replace("\\", "/"), duration=int(s["dur"] * 1e6))
+    elif not os.path.exists(tmat["path"]) and os.path.exists(s["path"]):
+        # the template remembers where the file was when it was made (Desktop\Nueva carpeta, gone by 11-11-2026):
+        # keep its shape but point to where the SFX library has it now
+        tmat = dict(copy.deepcopy(tmat), path=s["path"].replace("\\", "/"))
     tname = tmat["name"] if any(IDX[sg["material_id"]][1]["name"] == tmat["name"] for t in T_AUDIO_TRACKS for sg in t["segments"]) \
         else T_LOCAL_SFX["name"]
     tseg = next(sg for t in T_AUDIO_TRACKS for sg in t["segments"] if IDX[sg["material_id"]][1]["name"] == tname)
@@ -651,11 +715,11 @@ for k in ("extra_info", "cover", "retouch_cover"):
     draft[k] = None
 
 # ------------------------------------------------------------------ write project folder
-folder = os.path.join(DRAFTS, NAME)
+folder = os.path.join(FUERA or DRAFTS, NAME)
 n = 1
 while os.path.exists(folder):
     n += 1
-    folder = os.path.join(DRAFTS, f"{NAME} ({n})")
+    folder = os.path.join(FUERA or DRAFTS, f"{NAME} ({n})")  # 16-11: con --fuera, nunca en la carpeta de CapCut
 name = os.path.basename(folder)
 shutil.copytree(os.path.join(DRAFTS, SKELETON), folder)
 for junk in (".locked",):
@@ -725,6 +789,11 @@ dump(meta, os.path.join(folder, "draft_meta_info.json"))
 open(os.path.join(folder, "draft_settings"), "w", encoding="utf-8", newline="").write(
     f"[General]\ndraft_create_time={NOW_US // 1_000_000}\ndraft_last_edit_time={NOW_US // 1_000_000}\n"
     f"real_edit_seconds=0\nreal_edit_keys=0\ncloud_last_modify_platform=windows\n")
+
+if FUERA:  # built outside CapCut's list: nothing is registered
+    print(f"OK armado fuera de CapCut (sin registrar): {folder}")
+    print("pistas:", [(t["type"], len(t["segments"])) for t in draft_tracks])
+    sys.exit(0)
 
 # register in CapCut's project list (backup first)
 root_p = os.path.join(DRAFTS, "root_meta_info.json")

@@ -1,6 +1,6 @@
 # Kit del curso: editar videos con IA
 
-Con este kit, Claude Code edita tus videos en CapCut por ti, con 15 formatos probados: reels hablando a cámara, historias, trailers y resúmenes de evento, anuncios, testimonios, YouTube y más. Si nunca has editado, también te acompaña desde antes de grabar: tu idea, tu guion, tu marca, tu música y cómo grabar.
+Con este kit, Claude Code edita tus videos en CapCut por ti, con 21 formatos probados: reels hablando a cámara, historias, trailers y resúmenes de evento, anuncios y VSL de un evento online, testimonios, YouTube, vlog y más. Si nunca has editado, también te acompaña desde antes de grabar: tu idea, tu guion, tu marca, tu música y cómo grabar.
 
 Funciona en **Windows** y en **Mac**.
 

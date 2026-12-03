@@ -52,3 +52,8 @@ La persona necesita su propia cuenta y sus créditos. El inicio de sesión lo ha
 - **Seedance sale a 24 fps.** Para que un cuadro clave caiga en el golpe de la canción, va a velocidad constante: `vel = (FIN − CRUCE) / (largo − golpe)` y `desde = CRUCE − golpe × vel` (`poner_ia.py`).
 - En el montaje los frame to frame van acelerados (2,5–3,1×). Si una parte de la IA falla, se corta donde todavía sirve y se entra en la toma real: no hace falta generar de nuevo.
 - Los clips de IA llevan el mismo color que lo que los rodea. Si el plano dura menos de 1 s, 720p reescalado alcanza; ofrece la versión 1080p con su costo.
+- **IA sobre un clip HDR del iPhone (HLG) sin reemplazarlo:** un archivo SDR en su lugar cambia el color de todo el plano. En vez de eso, saca dos capas en el espacio del archivo original (mismo tamaño, por ejemplo 1080×1920) con la diferencia entre la IA y el original:
+  - **Multiplicar** (efecto de mezcla 871333; blanco = sin cambio) para lo que oscurece.
+  - **Pantalla** (871339; negro = sin cambio) para la luz.
+  - Van en dos pistas encima del clip, con su mismo zoom, posición y keyframes (`time_offset` corrido al inicio del archivo nuevo), sin color propio y con `hdr_settings` de SDR.
+  - Fuera del efecto, el original queda exacto; si la persona borra las dos pistas, vuelve a lo de antes.
