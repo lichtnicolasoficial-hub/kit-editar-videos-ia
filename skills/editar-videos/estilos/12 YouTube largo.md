@@ -97,3 +97,8 @@ Medido cuadro a cuadro en dos canales de referencia de motion graphics. Por qué
 3. Renderizar las pantallas negras y los recortes detrás de la cabeza como MP4, y lo que va sobre la toma como PNG o texto editable.
 4. Armar en CapCut con textos editables (un segmento por palabra), keyframes de movimiento y cámara, música por bloques y efectos.
 5. Vista previa de cuadros sueltos → validar → entregar.
+6. **Fotos para la miniatura:** se sacan del mismo video.
+   - Mide la cara en 4 cuadros por segundo: nitidez, ojos abiertos, sin media palabra.
+   - Arma hojas por tipo (a cámara, sonrisa, mirando a un lado) y entrega 10 cuadros completos para elegir.
+   - Las que más gustan tienen un gesto: sonrisa de verdad con la mano explicando, o mirando a un lado como pensando.
+   - La cara seria y quieta a cámara suele verse como mueca en una foto fija.
