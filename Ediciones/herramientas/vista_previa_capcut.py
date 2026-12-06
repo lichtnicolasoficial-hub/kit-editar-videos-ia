@@ -292,7 +292,9 @@ def poner_fotos(img, t):
         p = base.resize((max(1, round(base.width * sc)), max(1, round(base.height * sc))), Image.BICUBIC)
         if al < 0.999:
             p.putalpha(p.getchannel("A").point(lambda v: int(v * al)))
-        cx, cy = W / 2 + s["clip"]["transform"]["x"] * W / 2, H / 2 - s["clip"]["transform"]["y"] * H / 2
+        px = valor(kf(s, "KFTypePositionX"), local, s["clip"]["transform"]["x"])   # 06-12-2026: PNG que entran deslizándose
+        py = valor(kf(s, "KFTypePositionY"), local, s["clip"]["transform"]["y"])
+        cx, cy = W / 2 + px * W / 2, H / 2 - py * H / 2
         img.alpha_composite(p, (round(cx - p.width / 2), round(cy - p.height / 2)))
     return img
 
@@ -302,6 +304,11 @@ def poner_fotos(img, t):
 # They are not graded (in "1103 (4)" they sit above his adjustment layer).
 def es_trama(s):
     return any(IX.get(r, (None, {}))[1].get("type") == "mix_mode" and str(IX[r][1].get("effect_id")) == "871339"
+               for r in s.get("extra_material_refs", []))
+
+
+def es_multiplicar(s):   # 05-12-2026 (YouTube 1500): "Multiplicar" (871333) oscurece el fondo del texto detrás de la cabeza
+    return any(IX.get(r, (None, {}))[1].get("type") == "mix_mode" and str(IX[r][1].get("effect_id")) == "871333"
                for r in s.get("extra_material_refs", []))
 
 
@@ -316,7 +323,7 @@ for t in [t for t in d["tracks"] if t["type"] == "video"][1:]:
                 and st(s) < B and st(s) + du(s) > A:
             f0, f1 = max(round(A * FPS), round(st(s) * FPS)), min(round(B * FPS), round((st(s) + du(s)) * FPS))
             if f1 > f0:
-                encima.append({"s": s, "f0": f0 - round(A * FPS), "f1": f1 - round(A * FPS), "gen": None, "trama": es_trama(s), "ajuste": _bajo_ajuste})
+                encima.append({"s": s, "f0": f0 - round(A * FPS), "f1": f1 - round(A * FPS), "gen": None, "trama": es_trama(s), "mult": es_multiplicar(s), "ajuste": _bajo_ajuste})
 
 
 def poner_encima(fr, i):
@@ -330,6 +337,8 @@ def poner_encima(fr, i):
             continue
         if e["trama"]:
             fr = (255 - (255 - fr.astype(np.uint16)) * (255 - o.astype(np.uint16)) // 255).astype(np.uint8)
+        elif e.get("mult"):
+            fr = (fr.astype(np.uint16) * o.astype(np.uint16) // 255).astype(np.uint8)
         else:
             fr = o
     return fr

@@ -44,7 +44,7 @@ Este grupo tiene más de 4: en la segunda pregunta van 17, 04, 05 y 11, y el 13 
 | # | Formato | Cómo se ve | Pedir al empezar |
 |---|---|---|---|
 | 09 | [Serie diaria con voz en off](09%20Serie%20diaria%20con%20voz%20en%20off.md) | Voz en off sobre clips de vlog, pantallas negras con la frase, destellos blancos | La nota de voz, el número del día, los clips, canción |
-| 12 | [YouTube largo](12%20YouTube%20largo.md) | Gancho con poder de reel, después subtítulos chicos abajo, capítulos y énfasis | El archivo, los puntos o capítulos, música de fondo (libre), si lleva color |
+| 12 | [YouTube largo](12%20YouTube%20largo.md) | Sin subtítulos corridos: tarjetas de capítulo, texto detrás de la cabeza, palabra ancla, frases tipeadas, iconos, comparaciones y pasos; todo entra subiendo y sale en cascada, cámara que respira y woosh en los gráficos grandes | El archivo, los puntos o capítulos, la palabra del CTA, cifras de autoridad |
 | 14 | [Cortometraje con IA](14%20Cortometraje%20con%20IA.md) | Animación generada con IA, narrada, en un solo proyecto | Guion, estilo visual, presupuesto de créditos (cada creación con su sí) |
 | 21 | [Vlog por días](21%20Vlog%20por%20dias.md) | 16:9 de 20–50 min contado por días: tráiler de frases, charlas de corrido sin subtítulos ni zoom, tarjetas de día al golpe, recap final con "PRÓXIMAMENTE" | Material por día, plan del capítulo si lo hay, qué días son "Día 1" y "Día 2", canciones libres sin crédito (es YouTube), qué anuncia el final, si está en log, si tiene Gyroflow |
 
