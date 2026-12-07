@@ -53,6 +53,11 @@ Solo dos cosas en pantalla. Sin títulos ni frases inventadas.
 - Al insertar o quitar tiempo, los risers se mueven por su final (el pico), no por su inicio.
 - **CapCut redondea al cuadro:** los tiempos se generan en la grilla de 30 fps, y el wav de una ráfaga empieza 1 cuadro antes del primer corte.
 
+## Variante rápida sin voces, para vender una experiencia
+- Unos 40 s, planos de ~0,6 s cortados en los golpes de la música: ráfaga de 5 s → negro con una frase → plano aéreo → subida → clímax → silencio → frase final. Las frases van en tarjetas negras, no sobre la imagen.
+- **Que no parezca película de terror:** con música de trailer, las caras serias, las miradas fijas y el color oscuro y azulado dan miedo en vez de ganas de ir. Usa gente que sonríe o está en calma, y color claro y cálido.
+- Abre y cierra con una sonrisa, dentro de la experiencia que se vende.
+
 ## Cómo se arma
 1. Transcripciones de las voces del evento (`transcribir_clips.py`) y planos por acto. Para elegir planos de cientos de clips: `analisis_cortes.py` → `hoja_cortes.py` → decisiones → `aplicar_cortes.py` (el mejor momento de cada clip).
 2. Una partitura por acto (planos, voces, música y golpes, como en el formato 08) y una maqueta del video completo antes de CapCut. El kit no trae el guion de armado del trailer original: tenía las frases y las tomas del cliente. Arma el `plan.json` con las herramientas y revisa con `vista_previa_capcut.py`.
