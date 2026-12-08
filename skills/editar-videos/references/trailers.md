@@ -55,6 +55,7 @@ Los que dicen ⚙ los hace `recursos_trailer.py` sobre un mp4. De 3 a 5 por trai
 **Límite de seguridad: nunca más de 3 destellos en un mismo segundo** (parpadeo, pestañeo, quemado y negativo cuentan). Más que eso puede provocar crisis en personas fotosensibles. La herramienta avisa.
 
 ## 4. Sonido
+- **El contraste sale de la forma propia de la canción, no de saltar entre partes.** Pasar del clímax a la calma y volver se oye como un error. Busca una canción que ya traiga fuerza, respiro, caída y final, déjala correr y acomoda las tomas. Si hay que acortarla, un solo empalme entre partes con las mismas notas, bajo un golpe.
 - **La música se arma antes que la imagen:** una parte baja, una que sube y una que estalla. Si se pone al final, los golpes caen donde no hay nada.
 - **Cada tarjeta suena:** un riser antes y un golpe cuando aparece el texto. Sin sonido, la tarjeta se siente como una pausa.
 - **Sembrar un sonido:** primero se oye sobre negro y un compás después se ve. Eso crea curiosidad.
