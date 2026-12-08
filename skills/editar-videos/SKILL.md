@@ -92,6 +92,8 @@ No se pregunta el formato en correcciones ni cuando dice "ok".
 
 Las herramientas están en `<EDICIONES>\herramientas\`, y cada una dice para qué sirve en la primera línea. Mapa completo y formato del proyecto de CapCut: [references/herramientas-y-capcut.md](references/herramientas-y-capcut.md).
 
+**Cualquier trailer:** estructuras con tiempos, recursos con receta, sonido y revisión de contraste en [references/trailers.md](references/trailers.md).
+
 **Lanzamiento o tráiler tipo Apple** (un producto, una app, un programa): referencias reales primero, una muestra corta, toma continua con transiciones motivadas y cada cambio en un golpe. Guía: [references/lanzamiento-tipo-apple.md](references/lanzamiento-tipo-apple.md).
 
 ## 6 · Correcciones

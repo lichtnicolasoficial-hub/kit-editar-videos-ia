@@ -2,6 +2,8 @@
 
 **Qué es:** el trailer promocional de un evento antes de que pase: vertical, sin voz, con música épica y texto grande en mayúsculas al ritmo. Es distinto del trailer con voces (formato 07).
 
+**Antes de armarlo, lee la [guía de trailers](../references/trailers.md):** estructuras por duración, recursos y revisión de contraste.
+
 **Estado:** en prueba (la estructura salió de 6 versiones y 3 trailers de referencia analizados).
 
 **Pedir al empezar:** el material del evento (de ediciones anteriores o de la preparación), la canción, los beneficios o textos, el logo y el póster.

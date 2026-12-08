@@ -2,6 +2,8 @@
 
 **Qué es:** el recap de un evento de varios días como una película corta: la voz real del evento cuenta la idea y la imagen muestra el evento completo. ~1:30, horizontal.
 
+**Antes de armarlo, lee la [guía de trailers](../references/trailers.md):** estructuras por duración, recursos y revisión de contraste.
+
 **Pedir al empezar:** las carpetas del evento por día, las canciones, las frases o voces clave (o las busco yo en las transcripciones) y la duración. En un solo mensaje, con "cierra CapCut".
 
 ## El concepto
