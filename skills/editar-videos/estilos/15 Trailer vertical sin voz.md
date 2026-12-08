@@ -39,3 +39,10 @@
 ## Cómo se arma
 - `spec.json` (los campos están en el docstring de `trailer.py`) → `trailer.py` → `cola_trailer.ps1 -Work <carpeta> -Nombre "<nombre>"` en Windows. En Mac, los mismos pasos uno por uno: `trailer.py <carpeta>/spec.json <carpeta>`, `borrar_proyectos.py "<nombre>"` si ya existía, `build_draft.py <carpeta>/plan.json "<nombre>"` y `validate_draft.py "<nombre>"`.
 - Canción: `mapa_cancion.py`, `pulso_cancion.py`, `empalme_musica.py`, `golpes_musica.py`.
+
+## Variante corta con palabras (unos 20 s)
+- **Estructura:** gancho en frío con el clímax de la canción, 3–4 s de duda, caída con la primera palabra, una palabra por bloque, ráfaga, silencio con la frase final, golpe y logo.
+- **Elige el tramo de la canción midiendo la energía, no solo el pulso.** La intro puede ir 10 dB por debajo del clímax y el trailer se siente flojo aunque los cortes estén a ritmo.
+- **Cada palabra va sobre alguien haciendo eso, con la cara visible.** Así la palabra se entiende sin leerla dos veces.
+- **Mira las caras ampliadas antes de usarlas.** En miniatura, alguien que llora puede parecer que sonríe, y cambia el mensaje.
+- **El texto no tapa los ojos.** Reencuadra la toma o cambia la altura del texto.
