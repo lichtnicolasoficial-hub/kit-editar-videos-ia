@@ -20,6 +20,9 @@
 - **Cámara en la mano: 100 % quieto.** Una sola escala (1,38) y una sola posición para todo el video, sin keyframes. Los cortes son tramos de la misma toma, y cualquier cambio de encuadre entre ellos se ve como un salto. Si la persona elige un encuadre ("con la copa más visible"), ese va en todas las tomas.
 - **Cómo saber cuál es:** mide cuánto se mueve el fondo con `estabilidad.py`. Una cámara apoyada da casi 0; una en la mano, varias veces más. Si hay duda, mira la toma.
 - Si lleva IA, va integrada a la toma real y **completa desde el cuadro 1**, sin aparecer de a poco.
+- **Cámara en la mano, de corrido:** las frases de una misma toma se dejan seguidas, sin partirlas en cortes chicos. Por qué: cada corte en una toma en la mano se ve como un salto, y la toma seguida se siente real.
+- **Sin aire antes de la primera palabra:** el anuncio arranca en la sílaba. Por qué: en pauta el primer medio segundo decide si la persona sigue mirando.
+- **B-roll de autoridad:** cuando dice ante cuántas personas ha hablado o a cuántas ha ayudado, esa frase va cubierta con 2 o 3 tomas suyas de mucha autoridad (tarima con luces, auditorio lleno, público de pie), de 0,6 a 1,2 s cada una, en una pista encima de sus tomas y debajo de los textos, sin audio y con el color de su material. Su voz sigue debajo. Por qué: la cifra se cree cuando se ve.
 
 ## Texto
 - **Subtítulos:** la misma fuente del 04 (la que pone `build_draft`), size 10 y escala 1,207, blancos con sombra suave y **sin animación de entrada** (quien aprobaba la quitó en los 13 anuncios que abrió).
@@ -48,6 +51,8 @@
   - Con keyframes en un solo segmento (`volumen_kf.py`): más presente en el gancho, **sube 2–3 dB con el logo** y baja bajo el cuerpo y el cierre.
   - **Termina con el video,** sin segundos en negro.
 - **Efectos:** un whoosh grave en cada logo, risers que llegan al logo y "Cinematic Impact" en la última mención. Nunca dos golpes a menos de 0,4 s, y nada pasa de −0,3 dBFS.
+- **En la versión dinámica, sin golpe en cada corte:** los efectos van en los cambios grandes (pantalla negra o blanca, entrada del logo), no en cada corte de toma. Por qué: un golpe por corte cansa y tapa la voz.
+- **Si la canción es fuerte, la voz sube,** no la música baja hasta desaparecer: la canción se tiene que sentir.
 
 ## Errores que ya costaron correcciones
 - **Cortes poco fluidos:** la cara se corría de lugar o el tamaño casi no cambiaba.

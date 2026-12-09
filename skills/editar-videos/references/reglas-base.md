@@ -79,6 +79,7 @@ Lo que la persona corrija **gana sobre estas reglas**: está en [../aprendido.md
   - **Claridad 0,20 + nitidez 0,08** como punto medio: con 0,32 + 0,19 la imagen se ve tostada, y con 0,10 + 0,03 se ve lavada.
   - La sensación de "mucho brillo" suele venir de poca saturación y medios-altos claros, no del brillo general.
 - **Sin tomas de stock** en los videos a cámara, salvo los formatos que las piden (anuncio, imágenes, collage).
+  - **Excepción, el b-roll de autoridad:** cuando la persona dice ante cuántas personas ha hablado o a cuántas ha ayudado ("he estado frente a 5.000 personas", "he ayudado a miles"), esa frase se cubre con 2 o 3 tomas suyas de mucha autoridad: tarima con luces, auditorio lleno, público de pie. Solo dura lo que dura la frase y su voz sigue debajo. Por qué: una cifra dicha a cámara se olvida; vista, se cree.
 - **El zoom depende del formato:** zooms con keyframes (01), zoom suave continuo (03) o ninguno (02, 04, 05, 06, 10).
 
 ## Material de evento
