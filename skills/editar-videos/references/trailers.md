@@ -69,6 +69,7 @@ Los que dicen ⚙ los hace `recursos_trailer.py` sobre un mp4. De 3 a 5 por trai
 - **Los textos salen del lenguaje que el cliente ya usa** (lo que publicó del evento, su nombre y su lema), no de frases genéricas inventadas: el cliente reconoce su mensaje y lo aprueba más rápido.
 - **Frases de 2–3 palabras por línea, reveladas en dos pasos, y que la música termine la frase:** la última palabra cae en la caída y la pregunta final la responde el logo. Una palabra suelta por corte ("EN", "UN", "LA") gasta planos enteros en relleno.
 - **El golpe de la acción va limpio:** la frase entra en el plano siguiente.
+- **Texto y B-roll se turnan:** la frase avanza palabra por palabra con los cortes y entre frase y frase queda un hueco de B-roll sin texto, en ráfaga, con acercamientos bruscos. El hueco deja respirar al texto y es donde el ritmo juega.
 - **La altura del texto se mide toma por toma:** si una cabeza toca el texto, un acercamiento leve hacia arriba (1,2–1,3) baja a la persona sin que parezca recorte.
 
 ## 6. Revisión antes de entregar
