@@ -66,6 +66,10 @@ Los que dicen ⚙ los hace `recursos_trailer.py` sobre un mp4. De 3 a 5 por trai
 - Grupos de 2–3 tomas que cuentan algo sin resolverlo.
 - **Si el trailer vende una experiencia, color claro y gente feliz o en calma.** Música épica con caras serias y azul oscuro se lee como película de terror.
 - Nada de textos de relleno de plantilla: van la fecha, el lugar y la promesa reales.
+- **Los textos salen del lenguaje que el cliente ya usa** (lo que publicó del evento, su nombre y su lema), no de frases genéricas inventadas: el cliente reconoce su mensaje y lo aprueba más rápido.
+- **Frases de 2–3 palabras por línea, reveladas en dos pasos, y que la música termine la frase:** la última palabra cae en la caída y la pregunta final la responde el logo. Una palabra suelta por corte ("EN", "UN", "LA") gasta planos enteros en relleno.
+- **El golpe de la acción va limpio:** la frase entra en el plano siguiente.
+- **La altura del texto se mide toma por toma:** si una cabeza toca el texto, un acercamiento leve hacia arriba (1,2–1,3) baja a la persona sin que parezca recorte.
 
 ## 6. Revisión antes de entregar
 `python desglosar_trailer.py <mp4> <carpeta>` mide cortes, negros y volumen.
