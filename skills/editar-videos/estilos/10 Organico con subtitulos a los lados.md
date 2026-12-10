@@ -30,6 +30,12 @@ Lo que llevaba el reel aprobado que se usa como modelo de este formato:
 - Efectos: un riser hacia el primer acercamiento, un obturador al salir, un impacto cinemático en la frase del centro, riser + reverse riser hacia el segundo acercamiento, y un impacto al cierre.
 - El tamaño de letra se midió en el reel publicado: CapCut dibuja la letra según el ANCHO del lienzo.
 
+## Selfie con celular
+- Una sola toma de corrido y **sin acercamientos ni flashes**: con la cámara en la mano, el zoom se siente como un salto y suele sobrar.
+- Si la cara llena el cuadro, **sin frases al centro**: los laterales van entre la nariz y la boca, siguiendo la cara por trozo, y la letra baja un poco (hasta 1,1) si no cabe.
+- Voz original del celular (ver [reglas-base.md](../references/reglas-base.md), "Sonido y música"), con la música bien por debajo.
+- Material de celular en HDR: sin LUT de log.
+
 ## Color del material log
 - El material en **S-Log3 / S-Gamut3** (y otros log) necesita su LUT de conversión. Para que se vea orgánico y no filtrado, sigue las tres capas de [reglas-base.md](../references/reglas-base.md), "Imagen y tomas": conversión técnica, balance y exposición por video medidos en la piel, y el mismo estilo suave en una capa de ajuste.
 - Ejemplo de capa de estilo aprobada (sobre la conversión): brillo −0,18, contraste +0,27, saturación +0,10, luces −0,27, blancos +0,11, temperatura −0,19, tono +0,17, claridad 0,20, nitidez 0,08.
