@@ -16,7 +16,9 @@ from PIL import ImageFont
 
 FX = os.path.join(__import__("plataforma").APPDATA, "CapCut", "User Data", "Cache", "effect")
 LINEA = 6.19 / 1080  # line height per (size x scale), as a fraction of the canvas width
-MAX_ANCHO = 0.84  # widest line the user accepted ("sin / distracciones" = 0.82 at scale 1.7)
+MAX_ANCHO = float(os.environ.get("SUBS_MAX_ANCHO", "0.84"))  # widest line the user accepted ("sin / distracciones" = 0.82 at scale 1.7)
+# 15-12-2026, ads in 3:4 (formats 04 and 17): they are cropped later to 1:1 (keeps y 240-1680) and 9:16 (keeps x 180-1260 of 1440),
+# so subtitles use SUBS_MAX_ANCHO=0.64 (920 px, 80 px inside the 9:16 crop) and stay above y 1640. The ad scripts set it.
 # Persona's styles: CapCut font path (under the effect cache), size, italic
 ESTILOS = {"light": ("7483037248988990775/74a69527a749d812702af1bff10b81ad/font.ttf", 10, False),
            "bold": ("7415664293070343429/166fa18cb4a14910b2f70db3d60274d6/Montserrat-Bold.otf", 10, False),

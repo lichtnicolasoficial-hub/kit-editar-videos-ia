@@ -132,7 +132,7 @@ def capa(s):
     sc = s["clip"]["scale"]["x"]
     em = tc.em_px(sty["font"]["path"], sty.get("size", 10), sc, W)
     f = ImageFont.truetype(sty["font"]["path"], max(4, round(em)))
-    lh = tc.LINEA * W * sty.get("size", 10) * sc
+    lh = tc.LINEA * W * sty.get("size", 10) * sc + (m.get("line_spacing", 0.02) - 0.02) * em   # 15-12: interlineado (CapCut 0,02 = normal; en em, supuesto)
     col = tuple(int(255 * x) for x in sty.get("fill", {}).get("content", {}).get("solid", {}).get("color", [1, 1, 1]))
     lineas = c["text"].split("\n")
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))

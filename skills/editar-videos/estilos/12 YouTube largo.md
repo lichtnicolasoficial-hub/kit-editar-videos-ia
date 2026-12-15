@@ -47,6 +47,15 @@
 | Frase tipeada en negro | La conclusión de una idea | Negro, blanco, la clave en Bold y el remate en el color de acento |
 | Comparación en 2 columnas | A contra B | Negro, línea vertical y la palabra que cambia en el acento; lo que se niega, tachado |
 | Panel de pasos | "Paso 1, paso 2…" | A la derecha, el paso activo resaltado y los anteriores atenuados |
+| Dato que se mueve | Una cifra, un porcentaje o un plazo | El número cuenta hasta el valor en ~1 s y frena al final. Si es parte de un todo, una barra que se llena desde la izquierda (~1,5 s, lenta al principio) o una torta que se llena en sentido horario (1 s). El valor final va en el acento. Por qué: un dato que crece se entiende sin leerlo |
+| Maqueta de interfaz | Cuando nombra algo real (un canal, un post, un chat, una app) | La pantalla en modo oscuro, con fundido de 0,6 s y una deriva lenta hacia arriba. Va en el lado vacío o a pantalla completa con la toma desenfocada detrás. Se arma a mano, sin datos de otras personas. Por qué: lo que se nombra se ve, y el espectador lo reconoce |
+| Lista sobre la toma oscurecida | Listas de 3 o más puntos que se quedan más de 8 s | La toma se oscurece ~60 % y se desenfoca en ~1 s, con el título arriba y los puntos numerados entrando cuando los dice. Por qué: la lista se lee, pero la persona sigue presente detrás |
+
+Estos 3 tipos se repiten en tres o más canales de referencia distintos.
+
+**Otra regla que se repite:** los efectos de sonido de los referentes van solo en el gancho y sus transiciones. En el cuerpo, los gráficos no suenan. Aquí sí llevan woosh en los textos grandes, porque así lo pidió el cliente. Si alguien dice que el video suena "muy cargado", lo primero es quitar esos efectos.
+
+**La densidad se cae en el último tercio en casi todos los referentes:** es el error que no hay que copiar.
 
 ## Diseño
 - Una sans geométrica, Bold para claves y Light para el resto. La misma en todo el video y en la miniatura.
